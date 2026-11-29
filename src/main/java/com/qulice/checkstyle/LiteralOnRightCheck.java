@@ -59,9 +59,8 @@ public final class LiteralOnRightCheck extends AbstractCheck {
     @Override
     public void visitToken(final DetailAST ast) {
         final DetailAST left = ast.getFirstChild();
-        final DetailAST right = left.getNextSibling();
         if (LiteralOnRightCheck.isLiteral(left)
-            && !LiteralOnRightCheck.isLiteral(right)) {
+            && !LiteralOnRightCheck.isLiteral(left.getNextSibling())) {
             this.log(
                 ast,
                 "Constant should be on the right side of comparison"
@@ -69,23 +68,28 @@ public final class LiteralOnRightCheck extends AbstractCheck {
         }
     }
 
-    /**
-     * Is this operand a constant, e.g. {@code null}, a number,
-     * a string, a character, or {@code true}/{@code false}?
-     *
-     * @param node Operand to inspect
-     * @return True if the operand is a constant literal
-     */
     private static boolean isLiteral(final DetailAST node) {
         final int type = node.getType();
+        return LiteralOnRightCheck.isNullish(type)
+            || LiteralOnRightCheck.isNumeric(type)
+            || LiteralOnRightCheck.isTextual(type);
+    }
+
+    private static boolean isNullish(final int type) {
         return type == TokenTypes.LITERAL_NULL
             || type == TokenTypes.LITERAL_TRUE
-            || type == TokenTypes.LITERAL_FALSE
-            || type == TokenTypes.NUM_INT
+            || type == TokenTypes.LITERAL_FALSE;
+    }
+
+    private static boolean isNumeric(final int type) {
+        return type == TokenTypes.NUM_INT
             || type == TokenTypes.NUM_LONG
             || type == TokenTypes.NUM_FLOAT
-            || type == TokenTypes.NUM_DOUBLE
-            || type == TokenTypes.STRING_LITERAL
+            || type == TokenTypes.NUM_DOUBLE;
+    }
+
+    private static boolean isTextual(final int type) {
+        return type == TokenTypes.STRING_LITERAL
             || type == TokenTypes.CHAR_LITERAL;
     }
 }
