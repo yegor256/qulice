@@ -3,10 +3,10 @@
   cycles: 2
   deleted: 8
   inserted: 8
-  seconds: 219.378391403
+  seconds: 239.395591781
   version: 0.61.1
   what: judges-summary
-  when: 2026-11-30 07:26:56.054995351 Z
+  when: 2026-12-01 07:33:15.252731570 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 0
-  closures_were_checked: 1395
+  assignees_were_scanned: 539
+  closures_were_checked: 0
   earliest_issue_was_found: 1
-  events_were_scanned: 21691773425
+  events_were_scanned: 28710876134
   issues_were_scanned: 0
-  labels_were_scanned: 1095
+  labels_were_scanned: 1732
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1708
-  min_pull_was_found: 1719
+  min_issue_was_found: 1709
+  min_pull_was_found: 1720
   repository: 9580168
-  types_were_scanned: 1258
+  types_were_scanned: 1572
   what: iterate
   where: github
 - _id: 11295
@@ -79478,7 +79478,7 @@
   total_releases_published: 1
   total_reviews_submitted: 6
   what: quantity-of-deliverables
-  when: 2026-11-24 07:18:36.980699292 Z
+  when: &172 2026-11-24 07:18:36.980699292 Z
 - _id: 12338
   _job: 45346841662
   _time: 2026-11-24 07:18:54.601633252 Z
@@ -79738,20 +79738,6 @@
   when: 2026-11-22 08:09:37.000000000 Z
   where: github
   who: 526301
-- _id: 12354
-  _job: 112297
-  _time: 2026-11-26 07:29:32.375592059 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (277.9) is staying still.
-    The average number of commits per week (13.7) is decreasing (R=-0.10).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d8h) is increasing (R=0.13).
-    The average number of releases per month (3.4) is staying still.
-    The average monthly turnover (33.0 developers) is decreasing (R=-0.74).
-  what: assessment
-  when: 2026-11-26 07:29:32.398180278 Z
 - _id: 12355
   _job: 45957532100
   _time: 2026-11-27 07:22:34.306298882 Z
@@ -79883,3 +79869,61 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-11-30 07:24:42.707483401 Z
+- _id: 12364
+  _job: 113459
+  _time: 2026-11-30 07:27:22.221643137 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (284.8) is staying still.
+    The average number of commits per week (14.1) is decreasing (R=-0.14).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d8h) is increasing (R=0.13).
+    The average number of releases per month (3.6) is staying still.
+    The average monthly turnover (33.0 developers) is decreasing (R=-0.74).
+  what: assessment
+  when: 2026-11-30 07:27:22.245253530 Z
+- _id: 12365
+  _job: 113459
+  _time: 2026-11-30 07:27:48.799927284 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  ac: 68
+  cost_of_qod: 2.3482471255444626
+  ev: 1141
+  pv: 17000
+  qod: 486
+  qod_per_day: 16.45033503262167
+  qod_per_sec: 1.2782812180135456e-05
+  start: *12
+  what: earned-value
+  when: 2026-11-30 07:27:48.800151742 Z
+- _id: 12366
+  _job: 46598609693
+  _time: 2026-12-01 07:29:53.764207072 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  since: *172
+  total_builds_ran: 71
+  total_commits_pushed: 0
+  total_hoc_committed: 0
+  total_issues_created: 6
+  total_pulls_submitted: 6
+  total_releases_published: 0
+  total_reviews_submitted: 0
+  what: quantity-of-deliverables
+  when: 2026-12-01 07:29:53.756553950 Z
+- _id: 12367
+  _job: 46598609693
+  _time: 2026-12-01 07:31:21.549657404 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  total_active_contributors: 5
+  total_commits: 2839
+  total_contributors: 62
+  total_files: 907
+  total_forks: 126
+  total_issues: 947
+  total_pulls: 951
+  total_releases: 108
+  total_repositories: 1
+  total_stars: 328
+  what: dimensions-of-terrain
+  when: 2026-12-01 07:31:21.484306712 Z
