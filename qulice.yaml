@@ -2,11 +2,12 @@
 - added: 8
   cycles: 2
   deleted: 8
+  error: deadlock; recursive locking
   inserted: 8
-  seconds: 239.395591781
+  seconds: 289.993032117
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-01 07:33:15.252731570 Z
+  when: 2026-12-02 07:33:33.453295920 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63384,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 539
-  closures_were_checked: 0
+  assignees_were_scanned: 691
+  closures_were_checked: 1168
   earliest_issue_was_found: 1
-  events_were_scanned: 28710876134
+  events_were_scanned: 28885599834
   issues_were_scanned: 0
-  labels_were_scanned: 1732
+  labels_were_scanned: 0
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1709
-  min_pull_was_found: 1720
+  min_issue_was_found: 1710
+  min_pull_was_found: 1721
   repository: 9580168
-  types_were_scanned: 1572
+  types_were_scanned: 1774
   what: iterate
   where: github
 - _id: 11295
@@ -79604,7 +79605,7 @@
   _version: 0.19.16/0.61.1/0.17.23
   since: *171
   what: quality-of-service
-  when: 2026-11-25 07:23:37.457458877 Z
+  when: &173 2026-11-25 07:23:37.457458877 Z
 - _id: 12348
   _job: 45774261191
   _time: 2026-11-26 07:19:35.172168047 Z
@@ -79823,20 +79824,6 @@
   when: 2026-11-26 15:39:47.000000000 Z
   where: github
   who: 8135225
-- _id: 12361
-  _job: 112973
-  _time: 2026-11-28 07:22:15.644796063 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (277.9) is staying still.
-    The average number of commits per week (13.7) is decreasing (R=-0.10).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d8h) is increasing (R=0.13).
-    The average number of releases per month (3.4) is staying still.
-    The average monthly turnover (33.0 developers) is decreasing (R=-0.74).
-  what: assessment
-  when: 2026-11-28 07:22:15.667261321 Z
 - _id: 12362
   _job: 46237204542
   _time: 2026-11-29 07:17:50.044030116 Z
@@ -79927,3 +79914,55 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-01 07:31:21.484306712 Z
+- _id: 12368
+  _job: 113695
+  _time: 2026-12-01 07:33:38.796477152 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (278.7) is staying still.
+    The average number of commits per week (13.7) is decreasing (R=-0.16).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d8h) is increasing (R=0.13).
+    The average number of releases per month (3.4) is staying still.
+    The average monthly turnover (33.0 developers) is decreasing (R=-0.74).
+  what: assessment
+  when: 2026-12-01 07:33:38.850688940 Z
+- _id: 12369
+  _job: 46832840443
+  _time: 2026-12-02 07:29:24.102071370 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/net.sourceforge.pmd-pmd-core-7.x
+  comments: 3
+  comments_appreciated: 1
+  comments_by_author: 0
+  comments_by_reviewers: 3
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1896 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1896
+  repository: 9580168
+  review: 2026-12-01 16:50:03.000000000 Z
+  succeeded_builds: 8
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-01 17:28:43.000000000 Z
+  where: github
+  who: 8086956
+- _id: 12370
+  _job: 46832840443
+  _time: 2026-12-02 07:32:25.661853799 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  since: *173
+  what: quality-of-service
+  when: 2026-12-02 07:32:25.654419255 Z
+- _id: 12371
+  _job: 46832840443
+  _time: 2026-12-02 07:33:30.099926606 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  what: dimensions-of-terrain
+  when: 2026-12-02 07:33:30.052874268 Z
