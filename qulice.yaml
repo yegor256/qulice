@@ -3,10 +3,10 @@
   cycles: 2
   deleted: 8
   inserted: 8
-  seconds: 299.375202672
+  seconds: 236.321804564
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-04 07:24:15.889307392 Z
+  when: 2026-12-05 07:20:43.096218260 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 869
-  closures_were_checked: 0
+  assignees_were_scanned: 1001
+  closures_were_checked: 1168
   earliest_issue_was_found: 1
-  events_were_scanned: 22212836901
+  events_were_scanned: 29182747127
   issues_were_scanned: 0
-  labels_were_scanned: 843
+  labels_were_scanned: 937
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1717
-  min_pull_was_found: 1723
+  min_issue_was_found: 1727
+  min_pull_was_found: 1724
   repository: 9580168
-  types_were_scanned: 487
+  types_were_scanned: 585
   what: iterate
   where: github
 - _id: 11295
@@ -80056,3 +80056,68 @@
   when: 2026-12-02 07:35:13.000000000 Z
   where: github
   who: 29139614
+- _id: 12380
+  _job: 47493154372
+  _time: 2026-12-05 07:17:18.791005246 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/crate-ci-typos-1.x
+  comments: 3
+  comments_appreciated: 1
+  comments_by_author: 0
+  comments_by_reviewers: 3
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1900 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1900
+  repository: 9580168
+  review: 2026-12-01 08:51:43.000000000 Z
+  succeeded_builds: 10
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-01 09:13:55.000000000 Z
+  where: github
+  who: 8086956
+- _id: 12381
+  _job: 47493154372
+  _time: 2026-12-05 07:17:39.722901353 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.checkerframework-checker-qual-4.x
+  comments: 0
+  comments_appreciated: 0
+  comments_by_author: 0
+  comments_by_reviewers: 0
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1901 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1901
+  repository: 9580168
+  succeeded_builds: 8
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-04 01:54:44.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12382
+  _job: 47493154372
+  _time: 2026-12-05 07:18:20.220309945 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  total_active_contributors: 4
+  total_commits: 2843
+  total_contributors: 62
+  total_files: 907
+  total_forks: 126
+  total_issues: 948
+  total_pulls: 954
+  total_releases: 108
+  total_repositories: 1
+  total_stars: 328
+  what: dimensions-of-terrain
+  when: 2026-12-05 07:18:20.152596095 Z
