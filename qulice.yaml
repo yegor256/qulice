@@ -3,10 +3,10 @@
   cycles: 2
   deleted: 8
   inserted: 8
-  seconds: 236.321804564
+  seconds: 191.393501341
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-05 07:20:43.096218260 Z
+  when: 2026-12-06 07:19:44.986624399 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 1001
-  closures_were_checked: 1168
+  assignees_were_scanned: 1119
+  closures_were_checked: 1395
   earliest_issue_was_found: 1
-  events_were_scanned: 29182747127
+  events_were_scanned: 29293965959
   issues_were_scanned: 0
-  labels_were_scanned: 937
+  labels_were_scanned: 1095
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1727
-  min_pull_was_found: 1724
+  min_issue_was_found: 1730
+  min_pull_was_found: 1725
   repository: 9580168
-  types_were_scanned: 585
+  types_were_scanned: 695
   what: iterate
   where: github
 - _id: 11295
@@ -79948,20 +79948,6 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-02 07:33:30.052874268 Z
-- _id: 12372
-  _job: 114011
-  _time: 2026-12-02 07:33:56.831142125 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (278.7) is staying still.
-    The average number of commits per week (13.7) is decreasing (R=-0.16).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d8h) is increasing (R=0.13).
-    The average number of releases per month (3.4) is staying still.
-    The average monthly turnover (30.0 developers) is decreasing (R=-0.73).
-  what: assessment
-  when: 2026-12-02 07:33:56.853192211 Z
 - _id: 12373
   _job: 47058188878
   _time: 2026-12-03 07:33:04.604074753 Z
@@ -80075,6 +80061,7 @@
   issue: 1900
   repository: 9580168
   review: 2026-12-01 08:51:43.000000000 Z
+  review_comments: 0
   succeeded_builds: 10
   suggestions: 0
   what: pull-was-merged
@@ -80099,6 +80086,7 @@
   is_human: 0
   issue: 1901
   repository: 9580168
+  review_comments: 0
   succeeded_builds: 8
   suggestions: 0
   what: pull-was-merged
@@ -80121,3 +80109,23 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-05 07:18:20.152596095 Z
+- _id: 12383
+  _job: 114711
+  _time: 2026-12-05 07:21:06.453203505 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (278.7) is staying still.
+    The average number of commits per week (13.7) is decreasing (R=-0.16).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d8h) is increasing (R=0.13).
+    The average number of releases per month (3.4) is staying still.
+    The average monthly turnover (30.0 developers) is decreasing (R=-0.74).
+  what: assessment
+  when: 2026-12-05 07:21:06.474993752 Z
+- _id: 12384
+  _job: 47621977919
+  _time: 2026-12-06 07:19:41.382675694 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  what: dimensions-of-terrain
+  when: 2026-12-06 07:19:41.300083788 Z
