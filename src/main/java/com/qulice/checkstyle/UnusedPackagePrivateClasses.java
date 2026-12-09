@@ -45,6 +45,11 @@ import java.util.Set;
  * never reported either, although what it mentions still counts as a
  * usage.</p>
  *
+ * <p>An annotation a {@code package-info.java} applies to its own
+ * package keeps the types of that package alive too: the identifiers the
+ * annotations of the package mention count as usages, since deleting
+ * the annotation they name would break the package declaration itself.</p>
+ *
  * <p>One arrangement stays out of reach: a package split between two
  * Maven modules, where the class lives in one of them and its only user
  * in the other. Qulice sees a single module at a time, so such a class
@@ -85,6 +90,7 @@ final class UnusedPackagePrivateClasses {
     Collection<Violation> validate(final Collection<File> files) {
         final Mentions mentions = new Mentions();
         for (final File file : files) {
+            this.packageAnnotations(file, mentions);
             for (final TopLevelType type : this.types(file)) {
                 mentions.add(type);
                 if (this.suspect(type)) {
@@ -104,6 +110,21 @@ final class UnusedPackagePrivateClasses {
         return found;
     }
 
+    private void packageAnnotations(final File file, final Mentions mentions) {
+        final String path = new Relative(this.env.basedir(), file).path();
+        if (path.endsWith("package-info.java") && !new Ignored(path).yes()) {
+            final DetailAST unit = UnusedPackagePrivateClasses.parsed(file);
+            if (unit != null) {
+                mentions.add(
+                    UnusedPackagePrivateClasses.pack(unit),
+                    TopLevelType.mentions(
+                        UnusedPackagePrivateClasses.annotations(unit)
+                    )
+                );
+            }
+        }
+    }
+
     private boolean suspect(final TopLevelType type) {
         return type.hidden()
             && !type.test()
@@ -114,10 +135,8 @@ final class UnusedPackagePrivateClasses {
 
     private static Collection<TopLevelType> declared(final File file) {
         final Collection<TopLevelType> found = new ArrayList<>(0);
-        try {
-            final DetailAST unit = JavaParser.parseFile(
-                file, JavaParser.Options.WITHOUT_COMMENTS
-            );
+        final DetailAST unit = UnusedPackagePrivateClasses.parsed(file);
+        if (unit != null) {
             final String pack = UnusedPackagePrivateClasses.pack(unit);
             DetailAST node = unit.getFirstChild();
             while (node != null) {
@@ -126,6 +145,14 @@ final class UnusedPackagePrivateClasses {
                 }
                 node = node.getNextSibling();
             }
+        }
+        return found;
+    }
+
+    private static DetailAST parsed(final File file) {
+        DetailAST unit = null;
+        try {
+            unit = JavaParser.parseFile(file, JavaParser.Options.WITHOUT_COMMENTS);
         } catch (final IOException | CheckstyleException ex) {
             Logger.debug(
                 UnusedPackagePrivateClasses.class,
@@ -133,7 +160,18 @@ final class UnusedPackagePrivateClasses {
                 file, ex
             );
         }
-        return found;
+        return unit;
+    }
+
+    private static DetailAST annotations(final DetailAST unit) {
+        final DetailAST def = unit.findFirstToken(TokenTypes.PACKAGE_DEF);
+        final DetailAST annotations;
+        if (def == null) {
+            annotations = null;
+        } else {
+            annotations = def.findFirstToken(TokenTypes.ANNOTATIONS);
+        }
+        return annotations;
     }
 
     private static String pack(final DetailAST unit) {
