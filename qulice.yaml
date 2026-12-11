@@ -3,10 +3,10 @@
   cycles: 2
   deleted: 8
   inserted: 8
-  seconds: 274.077339624
+  seconds: 197.403036282
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-10 07:28:15.136573161 Z
+  when: 2026-12-11 07:25:47.449402888 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 691
-  closures_were_checked: 0
+  assignees_were_scanned: 786
+  closures_were_checked: 1168
   earliest_issue_was_found: 1
   events_were_scanned: 29653097854
   issues_were_scanned: 0
-  labels_were_scanned: 843
+  labels_were_scanned: 937
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1738
-  min_pull_was_found: 1731
+  min_issue_was_found: 1741
+  min_pull_was_found: 1733
   repository: 9580168
-  types_were_scanned: 1059
+  types_were_scanned: 1258
   what: iterate
   where: github
 - _id: 11295
@@ -80117,20 +80117,6 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-07 07:24:15.060032535 Z
-- _id: 12387
-  _job: 115924
-  _time: 2026-12-08 07:22:47.215053331 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (286.5) is staying still.
-    The average number of commits per week (14.1) is decreasing (R=-0.20).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d6h) is increasing (R=0.14).
-    The average number of releases per month (3.6) is staying still.
-    The average monthly turnover (30.0 developers) is decreasing (R=-0.74).
-  what: assessment
-  when: 2026-12-08 07:22:47.236467161 Z
 - _id: 12388
   _job: 48251348060
   _time: 2026-12-09 07:23:02.295927697 Z
@@ -80198,3 +80184,37 @@
   since: *175
   what: quality-of-service
   when: 2026-12-10 07:27:16.388374405 Z
+- _id: 12393
+  _job: 116182
+  _time: 2026-12-10 07:28:42.409115487 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (285.2) is staying still.
+    The average number of commits per week (13.8) is decreasing (R=-0.21).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d5h) is increasing (R=0.14).
+    The average number of releases per month (3.4) is decreasing (R=-0.11).
+    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
+  what: assessment
+  when: 2026-12-10 07:28:42.432678141 Z
+- _id: 12394
+  _job: 116182
+  _time: 2026-12-10 07:29:09.037335688 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  ac: 68
+  cost_of_qod: 2.3482471255444626
+  ev: 1167
+  pv: 17386
+  qod: 497
+  qod_per_day: 16.45033503262167
+  qod_per_sec: 1.2781526451578911e-05
+  start: *12
+  what: earned-value
+  when: 2026-12-10 07:29:09.037549924 Z
+- _id: 12395
+  _job: 48735656965
+  _time: 2026-12-11 07:25:44.591373105 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  what: dimensions-of-terrain
+  when: 2026-12-11 07:25:44.539095753 Z
