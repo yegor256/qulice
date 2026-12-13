@@ -40,4 +40,30 @@ public final class Invalid {
     public boolean chr(final char chr) {
         return 'a' != chr;
     }
+
+    public boolean parens(final int count) {
+        return (0) == count;
+    }
+
+    public boolean negative(final int count) {
+        return -1 < count;
+    }
+
+    public boolean positive(final int count) {
+        return +1 == count;
+    }
+
+    public boolean signed(final int count) {
+        return -(1) <= count;
+    }
+
+    public boolean variable(final int value) {
+        return 0 > -value;
+    }
+
+    public boolean block(final String text) {
+        return """
+            txt
+            """ == text;
+    }
 }

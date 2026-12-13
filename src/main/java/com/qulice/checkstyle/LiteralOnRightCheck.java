@@ -18,7 +18,9 @@ import com.puppycrawl.tools.checkstyle.api.TokenTypes;
  * <code>==</code>, <code>!=</code>, <code>&lt;</code>,
  * <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code>.
  * For example, <code>null == name</code> is flagged and should be
- * rewritten as <code>name == null</code>.</p>
+ * rewritten as <code>name == null</code>. Parentheses around an
+ * operand are ignored, a unary sign keeps a number a constant, and a
+ * text block counts as a string.</p>
  *
  * <p>See <a href="https://github.com/yegor256/qulice/issues/716">#716</a>
  * for the motivation.</p>
@@ -58,9 +60,10 @@ public final class LiteralOnRightCheck extends AbstractCheck {
 
     @Override
     public void visitToken(final DetailAST ast) {
-        final DetailAST left = ast.getFirstChild();
-        if (LiteralOnRightCheck.isLiteral(left)
-            && !LiteralOnRightCheck.isLiteral(left.getNextSibling())) {
+        if (LiteralOnRightCheck.isLiteral(LiteralOnRightCheck.leftOperand(ast))
+            && !LiteralOnRightCheck.isLiteral(
+                LiteralOnRightCheck.rightOperand(ast)
+            )) {
             this.log(
                 ast,
                 "Constant should be on the right side of comparison"
@@ -68,11 +71,28 @@ public final class LiteralOnRightCheck extends AbstractCheck {
         }
     }
 
+    private static DetailAST leftOperand(final DetailAST ast) {
+        DetailAST operand = ast.getFirstChild();
+        while (operand.getType() == TokenTypes.LPAREN) {
+            operand = operand.getNextSibling();
+        }
+        return operand;
+    }
+
+    private static DetailAST rightOperand(final DetailAST ast) {
+        DetailAST operand = ast.getLastChild();
+        while (operand.getType() == TokenTypes.RPAREN) {
+            operand = operand.getPreviousSibling();
+        }
+        return operand;
+    }
+
     private static boolean isLiteral(final DetailAST node) {
         final int type = node.getType();
         return LiteralOnRightCheck.isNullish(type)
             || LiteralOnRightCheck.isNumeric(type)
-            || LiteralOnRightCheck.isTextual(type);
+            || LiteralOnRightCheck.isTextual(type)
+            || LiteralOnRightCheck.isSigned(node);
     }
 
     private static boolean isNullish(final int type) {
@@ -88,8 +108,28 @@ public final class LiteralOnRightCheck extends AbstractCheck {
             || type == TokenTypes.NUM_DOUBLE;
     }
 
+    private static boolean isSigned(final DetailAST node) {
+        final int type = node.getType();
+        final boolean result;
+        if (type == TokenTypes.UNARY_MINUS
+            || type == TokenTypes.UNARY_PLUS) {
+            result = LiteralOnRightCheck.isNumber(
+                LiteralOnRightCheck.leftOperand(node)
+            );
+        } else {
+            result = false;
+        }
+        return result;
+    }
+
+    private static boolean isNumber(final DetailAST node) {
+        return LiteralOnRightCheck.isNumeric(node.getType())
+            || LiteralOnRightCheck.isSigned(node);
+    }
+
     private static boolean isTextual(final int type) {
         return type == TokenTypes.STRING_LITERAL
-            || type == TokenTypes.CHAR_LITERAL;
+            || type == TokenTypes.CHAR_LITERAL
+            || type == TokenTypes.TEXT_BLOCK_LITERAL_BEGIN;
     }
 }
