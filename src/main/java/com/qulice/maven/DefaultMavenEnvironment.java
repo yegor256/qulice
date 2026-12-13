@@ -15,6 +15,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.Charset;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -457,24 +458,26 @@ public final class DefaultMavenEnvironment implements MavenEnvironment {
     }
 
     private static String relative(final File base, final File file) {
-        final String parent = FilenameUtils.normalize(
-            base.getAbsolutePath(), true
-        );
-        final String path = FilenameUtils.normalize(
-            file.getAbsolutePath(), true
-        );
-        String result = path;
-        if (parent != null && path != null
-            && path.startsWith(parent.concat("/"))) {
-            result = path.substring(parent.length() + 1);
+        final Path parent = base.toPath().toAbsolutePath().normalize();
+        final Path path = file.toPath().toAbsolutePath().normalize();
+        final String result;
+        if (parent.getRoot().equals(path.getRoot())) {
+            result = parent.relativize(path).toString()
+                .replace(File.separatorChar, '/');
+        } else {
+            result = path.toString().replace(File.separatorChar, '/');
         }
         return result;
     }
 
     private static String antToRegex(final String pattern) {
+        String source = pattern;
+        if (source.endsWith("/")) {
+            source = source.concat("**");
+        }
         final List<String> tokens = Splitter.on('/')
             .omitEmptyStrings()
-            .splitToList(pattern);
+            .splitToList(source);
         final StringBuilder regex = new StringBuilder();
         for (int idx = 0; idx < tokens.size(); ++idx) {
             if ("**".equals(tokens.get(idx))) {
