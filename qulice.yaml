@@ -3,10 +3,10 @@
   cycles: 2
   deleted: 8
   inserted: 8
-  seconds: 246.276602325
+  seconds: 208.096020557
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-12 07:23:32.513018217 Z
+  when: 2026-12-13 07:23:06.313315319 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -26960,7 +26960,7 @@
   _version: 0.19.9/0.60.2/0.17.17
   details: 'We found out that the user #11806 is known in GitHub as @ikarsokolov.'
   is_human: 1
-  name: ikarsokolov
+  name: smb-smth
   what: who-has-name
   when: 2026-04-26 07:53:01.001704495 Z
   where: github
@@ -63383,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 869
-  closures_were_checked: 1395
+  assignees_were_scanned: 1001
+  closures_were_checked: 0
   earliest_issue_was_found: 1
-  events_were_scanned: 23193593257
+  events_were_scanned: 29971304906
   issues_were_scanned: 0
-  labels_were_scanned: 1095
+  labels_were_scanned: 1732
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1742
-  min_pull_was_found: 1735
+  min_issue_was_found: 1745
+  min_pull_was_found: 1737
   repository: 9580168
-  types_were_scanned: 1572
+  types_were_scanned: 1774
   what: iterate
   where: github
 - _id: 11295
@@ -80147,20 +80147,6 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-09 07:23:58.390330788 Z
-- _id: 12390
-  _job: 116035
-  _time: 2026-12-09 07:26:19.268439028 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (285.2) is staying still.
-    The average number of commits per week (13.8) is decreasing (R=-0.21).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d5h) is increasing (R=0.14).
-    The average number of releases per month (3.4) is decreasing (R=-0.11).
-    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
-  what: assessment
-  when: 2026-12-09 07:26:19.289534762 Z
 - _id: 12391
   _job: 48495125352
   _time: 2026-12-10 07:25:24.263504525 Z
@@ -80228,3 +80214,156 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-11 07:25:44.539095753 Z
+- _id: 12396
+  _job: 117574
+  _time: 2026-12-12 07:23:57.780315675 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (285.2) is staying still.
+    The average number of commits per week (13.8) is decreasing (R=-0.21).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d5h) is increasing (R=0.14).
+    The average number of releases per month (3.4) is decreasing (R=-0.11).
+    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
+  what: assessment
+  when: 2026-12-12 07:23:57.802431569 Z
+- _id: 12397
+  _job: 49081124875
+  _time: 2026-12-13 07:19:42.622823546 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  comments: 3
+  commits: 1
+  details: The pull request yegor256/qulice#1908 has been reviewed by @yegor256 with
+    2 HoC and 3 comments.
+  event_id: 23199568066
+  event_type: PullRequestReviewEvent
+  files: 1
+  hoc: 2
+  is_human: 1
+  issue: 1908
+  repository: 9580168
+  review_comments: 0
+  what: pull-was-reviewed
+  when: 2026-12-12 08:38:37.000000000 Z
+  where: github
+  who: 526301
+- _id: 12398
+  _job: 49081124875
+  _time: 2026-12-13 07:20:05.058051560 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.apache.maven-maven-plugin-api-3.x
+  details: The pull yegor256/qulice#1908 has been opened earlier by @renovate[bot].
+  is_human: 0
+  issue: 1908
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-12 03:57:15.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12399
+  _job: 49081124875
+  _time: 2026-12-13 07:20:09.467520638 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.apache.maven-maven-plugin-api-3.x
+  comments: 3
+  comments_appreciated: 1
+  comments_by_author: 0
+  comments_by_reviewers: 3
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1908 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1908
+  repository: 9580168
+  review: 2026-12-12 08:38:36.000000000 Z
+  succeeded_builds: 8
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-12 10:15:09.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12400
+  _job: 49081124875
+  _time: 2026-12-13 07:21:03.102698898 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  total_active_contributors: 2
+  total_commits: 2848
+  total_contributors: 62
+  total_files: 907
+  total_forks: 126
+  total_issues: 948
+  total_pulls: 960
+  total_releases: 108
+  total_repositories: 1
+  total_stars: 328
+  what: dimensions-of-terrain
+  when: 2026-12-13 07:21:03.054506007 Z
+- _id: 12401
+  _job: 49081124875
+  _time: 2026-12-13 07:21:16.864675709 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/reviewdog-action-actionlint-1.x
+  details: The missing pull yegor256/qulice#1903 has been opened by @renovate[bot].
+  is_human: 0
+  issue: 1903
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-03 17:42:29.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12402
+  _job: 49081124875
+  _time: 2026-12-13 07:21:17.554237491 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.codehaus.plexus-plexus-classworlds-2.x
+  details: The missing pull yegor256/qulice#1904 has been opened by @renovate[bot].
+  is_human: 0
+  issue: 1904
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-06 00:34:35.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12403
+  _job: 49081124875
+  _time: 2026-12-13 07:21:18.156249024 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.codehaus.plexus-plexus-xml-4.x
+  details: The missing pull yegor256/qulice#1905 has been opened by @renovate[bot].
+  is_human: 0
+  issue: 1905
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-06 00:34:46.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12404
+  _job: 49081124875
+  _time: 2026-12-13 07:21:18.756542923 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: fix/1902-annotation-usage
+  details: The missing pull yegor256/qulice#1906 has been opened by @inf1mum.
+  is_human: 1
+  issue: 1906
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-09 20:32:27.000000000 Z
+  where: github
+  who: 8135225
+- _id: 12405
+  _job: 49081124875
+  _time: 2026-12-13 07:21:19.474937665 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.apache.maven-maven-artifact-3.x
+  details: The missing pull yegor256/qulice#1907 has been opened by @renovate[bot].
+  is_human: 0
+  issue: 1907
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-12 03:57:03.000000000 Z
+  where: github
+  who: 29139614
