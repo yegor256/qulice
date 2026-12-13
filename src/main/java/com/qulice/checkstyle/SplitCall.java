@@ -17,13 +17,22 @@ import java.util.Optional;
  * {@code java.util.regex.Pattern} is indistinguishable from
  * {@code txt.split("a,b")} on a String by the method name alone. This
  * class recognizes a call as a String split only when its receiver is
- * known to be a String: a string literal, or an identifier whose
- * nearest enclosing declaration is a {@code String} — a local variable
- * or parameter of the enclosing method or constructor, or a field of
- * any enclosing class. The {@code this.field} form is resolved against
- * fields the same way. A local of another type hides a field of the
- * same name. Receivers of any other or unresolved kind are left
- * alone.</p>
+ * known to be a String: a string literal, or an identifier declared as
+ * {@code String} in the lexical scope of the call.</p>
+ *
+ * <p>The enclosing nodes are walked from the call outwards, and each
+ * one contributes only what it declares before the call: the local
+ * variables declared earlier in an enclosing block, the parameters of
+ * the enclosing method, constructor or lambda, the variable of an
+ * enclosing loop or catch clause, a variable declared in an earlier
+ * case group of the enclosing switch block, and then the fields of any
+ * enclosing class. The first declaration found this way is the one in
+ * force at the call, and it decides: a declaration of another type
+ * hides one of an outer scope with the same name. What a block, loop
+ * or lambda declares after the call, or what a sibling block declares,
+ * is not in force there and is never consulted. The {@code this.field}
+ * form is resolved against fields the same way. Receivers of any other
+ * or unresolved kind are left alone.</p>
  *
  * @since 1.0
  */
@@ -48,7 +57,7 @@ final class SplitCall {
      *
      * @return True if the method is named {@code split} and its
      *  receiver is a string literal or an identifier declared as
-     *  {@code String} in the enclosing scopes
+     *  {@code String} in a scope visible at the call
      */
     boolean isStringSplitCall() {
         return SplitCall.isSplitCall(this.call)
@@ -90,86 +99,76 @@ final class SplitCall {
         final DetailAST name, final boolean fields
     ) {
         final String ident = name.getText();
-        boolean found = false;
-        boolean decided = false;
-        for (DetailAST node = name.getParent();
-            node != null && !decided;
-            node = node.getParent()) {
-            final Optional<Boolean> binding =
-                SplitCall.scopeBinding(node, ident, fields);
-            if (binding.isPresent()) {
-                found = binding.get();
-                decided = true;
+        Optional<Boolean> binding = Optional.empty();
+        DetailAST path = name;
+        DetailAST node = name.getParent();
+        while (node != null && !binding.isPresent()) {
+            if (!fields || node.getType() == TokenTypes.OBJBLOCK) {
+                binding = SplitCall.scopeBinding(node, path, ident);
             }
+            path = node;
+            node = node.getParent();
+        }
+        return binding.orElse(false);
+    }
+
+    private static Optional<Boolean> scopeBinding(
+        final DetailAST node, final DetailAST path, final String name
+    ) {
+        return switch (node.getType()) {
+            case TokenTypes.OBJBLOCK -> SplitCall.introduced(node, null, name);
+            case TokenTypes.METHOD_DEF, TokenTypes.CTOR_DEF,
+                TokenTypes.SLIST, TokenTypes.LITERAL_FOR,
+                TokenTypes.LITERAL_CATCH, TokenTypes.LAMBDA,
+                TokenTypes.LITERAL_SWITCH ->
+                SplitCall.introduced(node, path, name);
+            default -> Optional.empty();
+        };
+    }
+
+    private static Optional<Boolean> introduced(
+        final DetailAST node, final DetailAST path, final String name
+    ) {
+        Optional<Boolean> found = Optional.empty();
+        for (DetailAST child = node.getFirstChild();
+            child != null && !child.equals(path) && !found.isPresent();
+            child = child.getNextSibling()) {
+            found = SplitCall.declares(child, name);
         }
         return found;
     }
 
-    private static Optional<Boolean> scopeBinding(
-        final DetailAST node, final String name, final boolean fields
+    private static Optional<Boolean> declares(
+        final DetailAST child, final String name
     ) {
-        final int type = node.getType();
+        return switch (child.getType()) {
+            case TokenTypes.VARIABLE_DEF, TokenTypes.PARAMETER_DEF ->
+                SplitCall.named(child, name);
+            case TokenTypes.FOR_INIT, TokenTypes.FOR_EACH_CLAUSE,
+                TokenTypes.PARAMETERS ->
+                SplitCall.introduced(child, null, name);
+            case TokenTypes.CASE_GROUP -> TokenUtil.findFirstTokenByPredicate(
+                child, token -> token.getType() == TokenTypes.SLIST
+            ).map(statements -> SplitCall.introduced(statements, null, name))
+                .orElseGet(Optional::empty);
+            case TokenTypes.IDENT -> SplitCall.inferred(child, name);
+            default -> Optional.empty();
+        };
+    }
+
+    private static Optional<Boolean> inferred(
+        final DetailAST ident, final String name
+    ) {
+        final int parent = ident.getParent().getType();
+        final boolean lambda =
+            parent == TokenTypes.LAMBDA || parent == TokenTypes.PARAMETERS;
         final Optional<Boolean> result;
-        if (!fields
-            && (type == TokenTypes.METHOD_DEF
-                || type == TokenTypes.CTOR_DEF)) {
-            result = SplitCall.inMethodTree(node, name);
-        } else if (type == TokenTypes.OBJBLOCK) {
-            result = SplitCall.inObjectBlock(node, name);
+        if (lambda && ident.getText().equals(name)) {
+            result = Optional.of(false);
         } else {
             result = Optional.empty();
         }
         return result;
-    }
-
-    private static Optional<Boolean> inMethodTree(
-        final DetailAST method, final String name
-    ) {
-        Optional<Boolean> found = Optional.empty();
-        for (DetailAST child = method.getFirstChild();
-            child != null && !found.isPresent();
-            child = child.getNextSibling()) {
-            found = SplitCall.scan(child, name);
-        }
-        return found;
-    }
-
-    private static Optional<Boolean> scan(
-        final DetailAST node, final String name
-    ) {
-        Optional<Boolean> found = Optional.empty();
-        final int type = node.getType();
-        if (type == TokenTypes.VARIABLE_DEF
-            || type == TokenTypes.PARAMETER_DEF) {
-            found = SplitCall.named(node, name);
-        } else if (!SplitCall.isScopeBarrier(type)) {
-            for (DetailAST child = node.getFirstChild();
-                child != null && !found.isPresent();
-                child = child.getNextSibling()) {
-                found = SplitCall.scan(child, name);
-            }
-        }
-        return found;
-    }
-
-    private static boolean isScopeBarrier(final int type) {
-        return type == TokenTypes.LAMBDA
-            || type == TokenTypes.OBJBLOCK
-            || TokenUtil.isTypeDeclaration(type);
-    }
-
-    private static Optional<Boolean> inObjectBlock(
-        final DetailAST block, final String name
-    ) {
-        Optional<Boolean> found = Optional.empty();
-        for (DetailAST child = block.getFirstChild();
-            child != null && !found.isPresent();
-            child = child.getNextSibling()) {
-            if (child.getType() == TokenTypes.VARIABLE_DEF) {
-                found = SplitCall.named(child, name);
-            }
-        }
-        return found;
     }
 
     private static Optional<Boolean> named(

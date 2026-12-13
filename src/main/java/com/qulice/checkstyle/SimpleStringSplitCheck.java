@@ -40,12 +40,14 @@ import java.util.Optional;
  * </pre>
  *
  * <p>The check only reports calls whose receiver is known to be a String:
- * a string literal, or an identifier whose nearest enclosing declaration
- * is a {@code String} — a field, a parameter or a local variable of the
- * enclosing method; the {@code this.field} form is resolved the same
- * way. Calls on other or unresolved receivers, like a precompiled
- * {@code java.util.regex.Pattern}, are left alone, because their
- * {@code split} already avoids the recompilation this check targets.</p>
+ * a string literal, or an identifier whose declaration in force at the
+ * call is a {@code String} — a local variable declared earlier in an
+ * enclosing block, a parameter of the enclosing method or lambda, or a
+ * field of an enclosing class; the {@code this.field} form is resolved
+ * against fields the same way. Calls on other or unresolved receivers,
+ * like a precompiled {@code java.util.regex.Pattern}, are left alone,
+ * because their {@code split} already avoids the recompilation this
+ * check targets.</p>
  *
  * <p>The check only reports calls whose first argument is a string literal:
  * when the regex is a variable the optimization cannot be determined from
