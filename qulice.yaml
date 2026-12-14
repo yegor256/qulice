@@ -3,10 +3,10 @@
   cycles: 2
   deleted: 8
   inserted: 8
-  seconds: 208.096020557
+  seconds: 181.60366197
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-13 07:23:06.313315319 Z
+  when: 2026-12-14 07:34:04.436132170 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 1001
-  closures_were_checked: 0
+  assignees_were_scanned: 1119
+  closures_were_checked: 1168
   earliest_issue_was_found: 1
-  events_were_scanned: 29971304906
+  events_were_scanned: 23322999800
   issues_were_scanned: 0
-  labels_were_scanned: 1732
+  labels_were_scanned: 0
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1745
-  min_pull_was_found: 1737
+  min_issue_was_found: 1746
+  min_pull_was_found: 1739
   repository: 9580168
-  types_were_scanned: 1774
+  types_were_scanned: 0
   what: iterate
   where: github
 - _id: 11295
@@ -80280,6 +80280,7 @@
   issue: 1908
   repository: 9580168
   review: 2026-12-12 08:38:36.000000000 Z
+  review_comments: 0
   succeeded_builds: 8
   suggestions: 0
   what: pull-was-merged
@@ -80367,3 +80368,153 @@
   when: 2026-12-12 03:57:03.000000000 Z
   where: github
   who: 29139614
+- _id: 12406
+  _job: 49235737972
+  _time: 2026-12-14 07:31:37.538183782 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/reviewdog-action-actionlint-1.x
+  comments: 0
+  comments_appreciated: 0
+  comments_by_author: 0
+  comments_by_reviewers: 0
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1903 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1903
+  repository: 9580168
+  succeeded_builds: 10
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-04 00:03:17.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12407
+  _job: 49235737972
+  _time: 2026-12-14 07:31:50.213698754 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.codehaus.plexus-plexus-classworlds-2.x
+  comments: 3
+  comments_appreciated: 1
+  comments_by_author: 0
+  comments_by_reviewers: 3
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1904 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1904
+  repository: 9580168
+  review: 2026-12-06 02:24:12.000000000 Z
+  succeeded_builds: 8
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-06 04:50:36.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12408
+  _job: 49235737972
+  _time: 2026-12-14 07:32:00.133658536 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.codehaus.plexus-plexus-xml-4.x
+  comments: 0
+  comments_appreciated: 0
+  comments_by_author: 0
+  comments_by_reviewers: 0
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1905 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1905
+  repository: 9580168
+  succeeded_builds: 8
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-06 07:21:24.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12409
+  _job: 49235737972
+  _time: 2026-12-14 07:32:08.556307636 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.apache.maven-maven-artifact-3.x
+  comments: 0
+  comments_appreciated: 0
+  comments_by_author: 0
+  comments_by_reviewers: 0
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1907 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1907
+  repository: 9580168
+  succeeded_builds: 8
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-12 06:37:36.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12410
+  _job: 49235737972
+  _time: 2026-12-14 07:33:04.584491995 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  total_active_contributors: 2
+  total_commits: 2848
+  total_contributors: 62
+  total_files: 907
+  total_forks: 126
+  total_issues: 949
+  total_pulls: 960
+  total_releases: 108
+  total_repositories: 1
+  total_stars: 328
+  what: dimensions-of-terrain
+  when: 2026-12-14 07:33:04.515942489 Z
+- _id: 12411
+  _job: 49235737972
+  _time: 2026-12-14 07:33:36.133849137 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  details: The "bug" label was attached by @yegor256 to the issue yegor256/qulice#1892.
+  is_human: 1
+  issue: 1892
+  label: bug
+  repository: 9580168
+  what: label-was-attached
+  when: 2026-12-13 12:05:40.000000000 Z
+  where: github
+  who: 526301
+- _id: 12412
+  _job: 49235737972
+  _time: 2026-12-14 07:33:36.761567539 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  details: The "bug" label was attached by @yegor256 to the issue yegor256/qulice#1902.
+  is_human: 1
+  issue: 1902
+  label: bug
+  repository: 9580168
+  what: label-was-attached
+  when: 2026-12-13 16:00:00.000000000 Z
+  where: github
+  who: 526301
+- _id: 12413
+  _job: 49235737972
+  _time: 2026-12-14 07:33:43.732924779 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  details: The issue yegor256/qulice#1910 has been earlier opened by @yegor256.
+  issue: 1910
+  repository: 9580168
+  what: issue-was-opened
+  when: 2026-12-13 18:01:42.000000000 Z
+  where: github
+  who: 526301
