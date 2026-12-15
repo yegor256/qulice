@@ -3,10 +3,10 @@
   cycles: 2
   deleted: 8
   inserted: 8
-  seconds: 181.60366197
+  seconds: 266.215131286
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-14 07:34:04.436132170 Z
+  when: 2026-12-15 07:28:02.741955119 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 1119
-  closures_were_checked: 1168
+  assignees_were_scanned: 1560
+  closures_were_checked: 1395
   earliest_issue_was_found: 1
-  events_were_scanned: 23322999800
+  events_were_scanned: 23436221234
   issues_were_scanned: 0
-  labels_were_scanned: 0
+  labels_were_scanned: 673
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1746
-  min_pull_was_found: 1739
+  min_issue_was_found: 1752
+  min_pull_was_found: 1740
   repository: 9580168
-  types_were_scanned: 0
+  types_were_scanned: 487
   what: iterate
   where: github
 - _id: 11295
@@ -80170,20 +80170,6 @@
   since: *175
   what: quality-of-service
   when: 2026-12-10 07:27:16.388374405 Z
-- _id: 12393
-  _job: 116182
-  _time: 2026-12-10 07:28:42.409115487 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (285.2) is staying still.
-    The average number of commits per week (13.8) is decreasing (R=-0.21).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d5h) is increasing (R=0.14).
-    The average number of releases per month (3.4) is decreasing (R=-0.11).
-    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
-  what: assessment
-  when: 2026-12-10 07:28:42.432678141 Z
 - _id: 12394
   _job: 116182
   _time: 2026-12-10 07:29:09.037335688 Z
@@ -80386,6 +80372,7 @@
   is_human: 0
   issue: 1903
   repository: 9580168
+  review_comments: 0
   succeeded_builds: 10
   suggestions: 0
   what: pull-was-merged
@@ -80411,6 +80398,7 @@
   issue: 1904
   repository: 9580168
   review: 2026-12-06 02:24:12.000000000 Z
+  review_comments: 0
   succeeded_builds: 8
   suggestions: 0
   what: pull-was-merged
@@ -80435,6 +80423,7 @@
   is_human: 0
   issue: 1905
   repository: 9580168
+  review_comments: 0
   succeeded_builds: 8
   suggestions: 0
   what: pull-was-merged
@@ -80459,6 +80448,7 @@
   is_human: 0
   issue: 1907
   repository: 9580168
+  review_comments: 0
   succeeded_builds: 8
   suggestions: 0
   what: pull-was-merged
@@ -80512,9 +80502,37 @@
   _time: 2026-12-14 07:33:43.732924779 Z
   _version: 0.19.16/0.61.1/0.17.23
   details: The issue yegor256/qulice#1910 has been earlier opened by @yegor256.
+  is_human: 1
   issue: 1910
   repository: 9580168
   what: issue-was-opened
   when: 2026-12-13 18:01:42.000000000 Z
   where: github
   who: 526301
+- _id: 12414
+  _job: 118282
+  _time: 2026-12-14 07:34:30.326803769 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (285.2) is staying still.
+    The average number of commits per week (13.8) is decreasing (R=-0.21).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d3h) is increasing (R=0.13).
+    The average number of releases per month (3.4) is decreasing (R=-0.11).
+    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
+  what: assessment
+  when: 2026-12-14 07:34:30.346362669 Z
+- _id: 12415
+  _job: 49487441319
+  _time: 2026-12-15 07:25:59.630098735 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/reviewdog-action-actionlint-1.x
+  details: The missing pull yegor256/qulice#1909 has been opened by @renovate[bot].
+  is_human: 0
+  issue: 1909
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-12 06:37:33.000000000 Z
+  where: github
+  who: 29139614
