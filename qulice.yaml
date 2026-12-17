@@ -2,11 +2,12 @@
 - added: 8
   cycles: 2
   deleted: 8
+  error: deadlock; recursive locking
   inserted: 8
-  seconds: 308.234671875
+  seconds: 560.950863386
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-16 07:21:55.160810333 Z
+  when: 2026-12-17 07:26:18.316392724 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63384,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 0
-  closures_were_checked: 0
+  assignees_were_scanned: 539
+  closures_were_checked: 1395
   earliest_issue_was_found: 1
-  events_were_scanned: 23644123810
+  events_were_scanned: 30379203283
   issues_were_scanned: 0
-  labels_were_scanned: 843
+  labels_were_scanned: 1095
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1754
-  min_pull_was_found: 1743
+  min_issue_was_found: 1758
+  min_pull_was_found: 1747
   repository: 9580168
-  types_were_scanned: 585
+  types_were_scanned: 773
   what: iterate
   where: github
 - _id: 11295
@@ -80130,7 +80131,7 @@
   total_releases_published: 0
   total_reviews_submitted: 3
   what: quantity-of-deliverables
-  when: 2026-12-09 07:23:02.286621875 Z
+  when: &176 2026-12-09 07:23:02.286621875 Z
 - _id: 12389
   _job: 48251348060
   _time: 2026-12-09 07:23:58.457209579 Z
@@ -80200,20 +80201,6 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-11 07:25:44.539095753 Z
-- _id: 12396
-  _job: 117574
-  _time: 2026-12-12 07:23:57.780315675 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (285.2) is staying still.
-    The average number of commits per week (13.8) is decreasing (R=-0.21).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d5h) is increasing (R=0.14).
-    The average number of releases per month (3.4) is decreasing (R=-0.11).
-    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
-  what: assessment
-  when: 2026-12-12 07:23:57.802431569 Z
 - _id: 12397
   _job: 49081124875
   _time: 2026-12-13 07:19:42.622823546 Z
@@ -80569,6 +80556,7 @@
   is_human: 0
   issue: 1909
   repository: 9580168
+  review_comments: 0
   succeeded_builds: 10
   suggestions: 0
   what: pull-was-merged
@@ -80591,3 +80579,77 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-16 07:18:21.102995036 Z
+- _id: 12419
+  _job: 119008
+  _time: 2026-12-16 07:22:22.293036787 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (286.3) is staying still.
+    The average number of commits per week (14.1) is decreasing (R=-0.24).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d2h) is increasing (R=0.14).
+    The average number of releases per month (3.4) is decreasing (R=-0.11).
+    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
+  what: assessment
+  when: 2026-12-16 07:22:22.315763435 Z
+- _id: 12420
+  _job: 49999155474
+  _time: 2026-12-17 07:17:01.728712946 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.codehaus.plexus-plexus-classworlds-2.x
+  details: The pull request yegor256/qulice#1913 has been opened by @renovate[bot].
+  event_id: 23740184840
+  event_type: PullRequestEvent
+  is_human: 0
+  issue: 1913
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-16 20:53:17.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12421
+  _job: 49999155474
+  _time: 2026-12-17 07:17:02.223503409 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.apache.maven-maven-model-3.x
+  details: The pull request yegor256/qulice#1912 has been opened by @renovate[bot].
+  event_id: 23740172682
+  event_type: PullRequestEvent
+  is_human: 0
+  issue: 1912
+  repository: 9580168
+  what: pull-was-opened
+  when: 2026-12-16 20:53:10.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12422
+  _job: 49999155474
+  _time: 2026-12-17 07:17:29.805815834 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  since: *176
+  total_builds_ran: 207
+  total_commits_pushed: 3
+  total_hoc_committed: 6
+  total_issues_created: 8
+  total_pulls_submitted: 7
+  total_releases_published: 0
+  total_reviews_submitted: 7
+  what: quantity-of-deliverables
+  when: 2026-12-17 07:17:29.790020402 Z
+- _id: 12423
+  _job: 49999155474
+  _time: 2026-12-17 07:18:56.306218566 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  total_active_contributors: 2
+  total_commits: 2848
+  total_contributors: 62
+  total_files: 907
+  total_forks: 126
+  total_issues: 949
+  total_pulls: 963
+  total_releases: 108
+  total_repositories: 1
+  total_stars: 328
+  what: dimensions-of-terrain
+  when: 2026-12-17 07:18:56.251040122 Z
