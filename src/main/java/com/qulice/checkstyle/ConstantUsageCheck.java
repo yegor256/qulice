@@ -64,7 +64,7 @@ public final class ConstantUsageCheck extends AbstractCheck {
             }
         }
         DetailAST variable = objblock.getFirstChild();
-        while (null != variable) {
+        while (variable != null) {
             if (!variable.equals(ast)) {
                 counter += switch (variable.getType()) {
                     case TokenTypes.VARIABLE_DEF -> this.parseVarDef(variable, name);
@@ -113,12 +113,12 @@ public final class ConstantUsageCheck extends AbstractCheck {
         final String ret;
         if (node == null) {
             ret = "";
-        } else if (0 == node.getChildCount()) {
+        } else if (node.getChildCount() == 0) {
             ret = node.getText();
         } else {
             final StringBuilder result = new StringBuilder();
             DetailAST child = node.getFirstChild();
-            while (null != child) {
+            while (child != null) {
                 final String text = this.getText(child);
                 result.append(text);
                 if (".".equals(node.getText())
@@ -155,7 +155,7 @@ public final class ConstantUsageCheck extends AbstractCheck {
             counter += this.parseAnnotation(modifiers, name);
         }
         final DetailAST opening = definition.findFirstToken(type);
-        if (null != opening) {
+        if (opening != null) {
             final DetailAST closing = opening.findFirstToken(TokenTypes.RCURLY);
             final int start = opening.getLineNo();
             final int end = closing.getLineNo() - 1;
