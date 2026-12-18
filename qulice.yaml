@@ -2,12 +2,11 @@
 - added: 8
   cycles: 2
   deleted: 8
-  error: deadlock; recursive locking
   inserted: 8
-  seconds: 560.950863386
+  seconds: 208.427552771
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-17 07:26:18.316392724 Z
+  when: 2026-12-18 07:21:28.323752549 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63384,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 539
-  closures_were_checked: 1395
+  assignees_were_scanned: 691
+  closures_were_checked: 0
   earliest_issue_was_found: 1
-  events_were_scanned: 30379203283
+  events_were_scanned: 23926927272
   issues_were_scanned: 0
-  labels_were_scanned: 1095
+  labels_were_scanned: 1732
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1758
-  min_pull_was_found: 1747
+  min_issue_was_found: 1761
+  min_pull_was_found: 1748
   repository: 9580168
-  types_were_scanned: 773
+  types_were_scanned: 848
   what: iterate
   where: github
 - _id: 11295
@@ -80170,7 +80169,7 @@
   _version: 0.19.16/0.61.1/0.17.23
   since: *175
   what: quality-of-service
-  when: 2026-12-10 07:27:16.388374405 Z
+  when: &177 2026-12-10 07:27:16.388374405 Z
 - _id: 12394
   _job: 116182
   _time: 2026-12-10 07:29:09.037335688 Z
@@ -80496,20 +80495,6 @@
   when: 2026-12-13 18:01:42.000000000 Z
   where: github
   who: 526301
-- _id: 12414
-  _job: 118282
-  _time: 2026-12-14 07:34:30.326803769 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (285.2) is staying still.
-    The average number of commits per week (13.8) is decreasing (R=-0.21).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d3h) is increasing (R=0.13).
-    The average number of releases per month (3.4) is decreasing (R=-0.11).
-    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
-  what: assessment
-  when: 2026-12-14 07:34:30.346362669 Z
 - _id: 12415
   _job: 49487441319
   _time: 2026-12-15 07:25:59.630098735 Z
@@ -80653,3 +80638,40 @@
   total_stars: 328
   what: dimensions-of-terrain
   when: 2026-12-17 07:18:56.251040122 Z
+- _id: 12424
+  _job: 119119
+  _time: 2026-12-17 07:26:46.229091650 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (283.3) is staying still.
+    The average number of commits per week (13.8) is decreasing (R=-0.25).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d2h) is increasing (R=0.14).
+    The average number of releases per month (3.3) is decreasing (R=-0.13).
+    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
+  what: assessment
+  when: 2026-12-17 07:26:46.251446758 Z
+- _id: 12425
+  _job: 50246838258
+  _time: 2026-12-18 07:19:11.098021605 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  total_active_contributors: 2
+  total_commits: 2849
+  total_contributors: 62
+  total_files: 907
+  total_forks: 126
+  total_issues: 949
+  total_pulls: 964
+  total_releases: 108
+  total_repositories: 1
+  total_stars: 328
+  what: dimensions-of-terrain
+  when: 2026-12-18 07:19:11.036980671 Z
+- _id: 12426
+  _job: 50246838258
+  _time: 2026-12-18 07:20:26.810356867 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  since: *177
+  what: quality-of-service
+  when: 2026-12-18 07:20:26.801421915 Z
