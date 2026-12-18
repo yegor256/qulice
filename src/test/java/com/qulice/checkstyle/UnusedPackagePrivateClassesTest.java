@@ -183,6 +183,38 @@ final class UnusedPackagePrivateClassesTest {
     }
 
     @Test
+    void acceptsAnnotationUsedOnItsOwnPackage() throws IOException {
+        final Environment env = new Environment.Mock().withFile(
+            "src/main/java/foo/Marker.java",
+            this.source("foo", "@interface Marker { }")
+        ).withFile(
+            "src/main/java/foo/package-info.java",
+            this.packageInfo("foo", "@Marker")
+        );
+        MatcherAssert.assertThat(
+            "an annotation applied to its own package must be accepted",
+            new UnusedPackagePrivateClasses(env).validate(env.files("*.java")),
+            Matchers.empty()
+        );
+    }
+
+    @Test
+    void reportsAnnotationMentionedOnlyByAnotherPackage() throws IOException {
+        final Environment env = new Environment.Mock().withFile(
+            "src/main/java/foo/Marker.java",
+            this.source("foo", "@interface Marker { }")
+        ).withFile(
+            "src/main/java/bar/package-info.java",
+            this.packageInfo("bar", "@Marker")
+        );
+        MatcherAssert.assertThat(
+            "a package annotation of another package must not count as a usage",
+            new UnusedPackagePrivateClasses(env).validate(env.files("*.java")),
+            Matchers.hasSize(1)
+        );
+    }
+
+    @Test
     void ignoresExcludedFile() throws IOException {
         final Environment env = new ExcludingEnvironment(
             new Environment.Mock().withFile(
@@ -215,6 +247,15 @@ final class UnusedPackagePrivateClassesTest {
             System.lineSeparator(),
             String.format("package %s;", pack),
             String.join(System.lineSeparator(), lines),
+            ""
+        );
+    }
+
+    private String packageInfo(final String pack, final String... annotations) {
+        return String.join(
+            System.lineSeparator(),
+            String.join(System.lineSeparator(), annotations),
+            String.format("package %s;", pack),
             ""
         );
     }

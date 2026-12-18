@@ -65,6 +65,23 @@ final class Mentions {
     }
 
     /**
+     * Remember the names the annotations of a package declaration mention.
+     *
+     * <p>The annotations a {@code package-info.java} applies to its own
+     * package name no type of their own, so nothing is excluded here:
+     * every identifier an annotation mentions belongs to that package
+     * and keeps a type of it alive.</p>
+     *
+     * @param pack The package the declaration belongs to
+     * @param idents The identifiers the annotations mention
+     */
+    void add(final String pack, final Collection<String> idents) {
+        for (final String ident : idents) {
+            this.named.add(Mentions.key(pack, ident));
+        }
+    }
+
+    /**
      * Remember that this type will be unused, unless somebody mentions it.
      *
      * @param type The type, package-private and not a test
