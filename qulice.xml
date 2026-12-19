@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<fb version="0.19.6" size="1449371">
+<fb version="0.19.6" size="1451035">
   <f>
     <added t="I">8</added>
     <cycles t="I">2</cycles>
     <deleted t="I">8</deleted>
     <inserted t="I">8</inserted>
-    <seconds t="F">208.427552771</seconds>
+    <seconds t="F">214.364800628</seconds>
     <version t="S">0.61.1</version>
     <what t="S">judges-summary</what>
-    <when t="T">2026-12-18T07:21:28Z</when>
+    <when t="T">2026-12-19T07:19:39Z</when>
   </f>
   <f>
     <_id t="I">1</_id>
@@ -70501,18 +70501,18 @@
     <_job t="I">30193714385</_job>
     <_time t="T">2026-07-26T07:58:33Z</_time>
     <_version t="S">0.19.9/0.60.2/0.17.17</_version>
-    <assignees_were_scanned t="I">691</assignees_were_scanned>
-    <closures_were_checked t="I">0</closures_were_checked>
+    <assignees_were_scanned t="I">786</assignees_were_scanned>
+    <closures_were_checked t="I">1168</closures_were_checked>
     <earliest_issue_was_found t="I">1</earliest_issue_was_found>
-    <events_were_scanned t="I">23926927272</events_were_scanned>
+    <events_were_scanned t="I">30598764019</events_were_scanned>
     <issues_were_scanned t="I">0</issues_were_scanned>
-    <labels_were_scanned t="I">1732</labels_were_scanned>
+    <labels_were_scanned t="I">0</labels_were_scanned>
     <latest_issue_was_found t="I">1386</latest_issue_was_found>
     <merges_were_scanned t="I">0</merges_were_scanned>
-    <min_issue_was_found t="I">1761</min_issue_was_found>
-    <min_pull_was_found t="I">1748</min_pull_was_found>
+    <min_issue_was_found t="I">1763</min_issue_was_found>
+    <min_pull_was_found t="I">1749</min_pull_was_found>
     <repository t="I">9580168</repository>
-    <types_were_scanned t="I">848</types_were_scanned>
+    <types_were_scanned t="I">942</types_were_scanned>
     <what t="S">iterate</what>
     <where t="S">github</where>
   </f>
@@ -89749,5 +89749,102 @@ The average monthly turnover (29.0 developers) is decreasing (R=-0.85).</text>
     <since t="T">2026-12-10T07:27:16Z</since>
     <what t="S">quality-of-service</what>
     <when t="T">2026-12-18T07:20:26Z</when>
+  </f>
+  <f>
+    <_id t="I">12427</_id>
+    <_job t="I">50458733142</_job>
+    <_time t="T">2026-12-19T07:16:10Z</_time>
+    <_version t="S">0.19.16/0.61.1/0.17.23</_version>
+    <comments t="I">3</comments>
+    <commits t="I">1</commits>
+    <details t="S">The pull request yegor256/qulice#1913 has been reviewed by @yegor256 with 2 HoC and 3 comments.</details>
+    <event_id t="I">23944308709</event_id>
+    <event_type t="S">PullRequestReviewEvent</event_type>
+    <files t="I">1</files>
+    <hoc t="I">2</hoc>
+    <is_human t="I">1</is_human>
+    <issue t="I">1913</issue>
+    <repository t="I">9580168</repository>
+    <review_comments t="I">0</review_comments>
+    <what t="S">pull-was-reviewed</what>
+    <when t="T">2026-12-18T08:30:30Z</when>
+    <where t="S">github</where>
+    <who t="I">526301</who>
+  </f>
+  <f>
+    <_id t="I">12428</_id>
+    <_job t="I">50458733142</_job>
+    <_time t="T">2026-12-19T07:16:38Z</_time>
+    <_version t="S">0.19.16/0.61.1/0.17.23</_version>
+    <branch t="S">renovate/org.apache.maven-maven-model-3.x</branch>
+    <comments t="I">0</comments>
+    <comments_appreciated t="I">0</comments_appreciated>
+    <comments_by_author t="I">0</comments_by_author>
+    <comments_by_reviewers t="I">0</comments_by_reviewers>
+    <comments_resolved t="I">0</comments_resolved>
+    <comments_to_code t="I">0</comments_to_code>
+    <details t="S">Apparently, yegor256/qulice#1912 has been "pull-was-merged".</details>
+    <failed_builds t="I">0</failed_builds>
+    <files t="I">1</files>
+    <hoc t="I">2</hoc>
+    <is_human t="I">0</is_human>
+    <issue t="I">1912</issue>
+    <repository t="I">9580168</repository>
+    <succeeded_builds t="I">8</succeeded_builds>
+    <suggestions t="I">0</suggestions>
+    <what t="S">pull-was-merged</what>
+    <when t="T">2026-12-18T07:23:16Z</when>
+    <where t="S">github</where>
+    <who t="I">29139614</who>
+  </f>
+  <f>
+    <_id t="I">12429</_id>
+    <_job t="I">50458733142</_job>
+    <_time t="T">2026-12-19T07:16:49Z</_time>
+    <_version t="S">0.19.16/0.61.1/0.17.23</_version>
+    <branch t="S">renovate/org.codehaus.plexus-plexus-classworlds-2.x</branch>
+    <comments t="I">3</comments>
+    <comments_appreciated t="I">1</comments_appreciated>
+    <comments_by_author t="I">0</comments_by_author>
+    <comments_by_reviewers t="I">3</comments_by_reviewers>
+    <comments_resolved t="I">0</comments_resolved>
+    <comments_to_code t="I">0</comments_to_code>
+    <details t="S">Apparently, yegor256/qulice#1913 has been "pull-was-merged".</details>
+    <failed_builds t="I">0</failed_builds>
+    <files t="I">1</files>
+    <hoc t="I">2</hoc>
+    <is_human t="I">0</is_human>
+    <issue t="I">1913</issue>
+    <repository t="I">9580168</repository>
+    <review t="T">2026-12-18T08:30:26Z</review>
+    <succeeded_builds t="I">8</succeeded_builds>
+    <suggestions t="I">0</suggestions>
+    <what t="S">pull-was-merged</what>
+    <when t="T">2026-12-18T08:47:30Z</when>
+    <where t="S">github</where>
+    <who t="I">8086956</who>
+  </f>
+  <f>
+    <_id t="I">12430</_id>
+    <_job t="I">50458733142</_job>
+    <_time t="T">2026-12-19T07:18:08Z</_time>
+    <_version t="S">0.19.16/0.61.1/0.17.23</_version>
+    <details t="S">The "bug" label was attached by @yegor256 to the issue yegor256/qulice#1910.</details>
+    <is_human t="I">1</is_human>
+    <issue t="I">1910</issue>
+    <label t="S">bug</label>
+    <repository t="I">9580168</repository>
+    <what t="S">label-was-attached</what>
+    <when t="T">2026-12-14T19:06:05Z</when>
+    <where t="S">github</where>
+    <who t="I">526301</who>
+  </f>
+  <f>
+    <_id t="I">12431</_id>
+    <_job t="I">50458733142</_job>
+    <_time t="T">2026-12-19T07:19:36Z</_time>
+    <_version t="S">0.19.16/0.61.1/0.17.23</_version>
+    <what t="S">dimensions-of-terrain</what>
+    <when t="T">2026-12-19T07:19:36Z</when>
   </f>
 </fb>

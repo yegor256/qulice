@@ -3,10 +3,10 @@
   cycles: 2
   deleted: 8
   inserted: 8
-  seconds: 208.427552771
+  seconds: 214.364800628
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-18 07:21:28.323752549 Z
+  when: 2026-12-19 07:19:39.544796756 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63383,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 691
-  closures_were_checked: 0
+  assignees_were_scanned: 786
+  closures_were_checked: 1168
   earliest_issue_was_found: 1
-  events_were_scanned: 23926927272
+  events_were_scanned: 30598764019
   issues_were_scanned: 0
-  labels_were_scanned: 1732
+  labels_were_scanned: 0
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1761
-  min_pull_was_found: 1748
+  min_issue_was_found: 1763
+  min_pull_was_found: 1749
   repository: 9580168
-  types_were_scanned: 848
+  types_were_scanned: 942
   what: iterate
   where: github
 - _id: 11295
@@ -80675,3 +80675,91 @@
   since: *177
   what: quality-of-service
   when: 2026-12-18 07:20:26.801421915 Z
+- _id: 12427
+  _job: 50458733142
+  _time: 2026-12-19 07:16:10.099910853 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  comments: 3
+  commits: 1
+  details: The pull request yegor256/qulice#1913 has been reviewed by @yegor256 with
+    2 HoC and 3 comments.
+  event_id: 23944308709
+  event_type: PullRequestReviewEvent
+  files: 1
+  hoc: 2
+  is_human: 1
+  issue: 1913
+  repository: 9580168
+  review_comments: 0
+  what: pull-was-reviewed
+  when: 2026-12-18 08:30:30.000000000 Z
+  where: github
+  who: 526301
+- _id: 12428
+  _job: 50458733142
+  _time: 2026-12-19 07:16:38.445396847 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.apache.maven-maven-model-3.x
+  comments: 0
+  comments_appreciated: 0
+  comments_by_author: 0
+  comments_by_reviewers: 0
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1912 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1912
+  repository: 9580168
+  succeeded_builds: 8
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-18 07:23:16.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12429
+  _job: 50458733142
+  _time: 2026-12-19 07:16:49.783710667 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/org.codehaus.plexus-plexus-classworlds-2.x
+  comments: 3
+  comments_appreciated: 1
+  comments_by_author: 0
+  comments_by_reviewers: 3
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1913 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1913
+  repository: 9580168
+  review: 2026-12-18 08:30:26.000000000 Z
+  succeeded_builds: 8
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-18 08:47:30.000000000 Z
+  where: github
+  who: 8086956
+- _id: 12430
+  _job: 50458733142
+  _time: 2026-12-19 07:18:08.568144993 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  details: The "bug" label was attached by @yegor256 to the issue yegor256/qulice#1910.
+  is_human: 1
+  issue: 1910
+  label: bug
+  repository: 9580168
+  what: label-was-attached
+  when: 2026-12-14 19:06:05.000000000 Z
+  where: github
+  who: 526301
+- _id: 12431
+  _job: 50458733142
+  _time: 2026-12-19 07:19:36.854488294 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  what: dimensions-of-terrain
+  when: 2026-12-19 07:19:36.809185243 Z
