@@ -210,6 +210,24 @@ final class UnusedPackagePrivateClassesTest {
         );
     }
 
+    @Test
+    void acceptsAnnotationUsedOnItsOwnPackage() throws IOException {
+        final Environment env = new Environment.Mock().withFile(
+            "src/main/java/foo/Marker.java",
+            this.source("foo", "@interface Marker { }")
+        ).withFile(
+            "src/main/java/foo/package-info.java",
+            String.join(
+                System.lineSeparator(), "@Marker", "package foo;", ""
+            )
+        );
+        MatcherAssert.assertThat(
+            "an annotation applied to its own package must be accepted",
+            new UnusedPackagePrivateClasses(env).validate(env.files("*.java")),
+            Matchers.empty()
+        );
+    }
+
     private String source(final String pack, final String... lines) {
         return String.join(
             System.lineSeparator(),
