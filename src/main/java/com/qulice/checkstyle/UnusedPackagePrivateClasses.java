@@ -91,6 +91,7 @@ final class UnusedPackagePrivateClasses {
                     mentions.suspect(type);
                 }
             }
+            UnusedPackagePrivateClasses.annotated(file, mentions);
         }
         return mentions.unused();
     }
@@ -132,6 +133,55 @@ final class UnusedPackagePrivateClasses {
                 "Failed to parse %s, its classes are left alone: %[exception]s",
                 file, ex
             );
+        }
+        return found;
+    }
+
+    private static void annotated(final File file, final Mentions mentions) {
+        if (!"package-info.java".equals(file.getName())) {
+            return;
+        }
+        try {
+            final DetailAST unit = JavaParser.parseFile(
+                file, JavaParser.Options.WITHOUT_COMMENTS
+            );
+            final DetailAST annotations = UnusedPackagePrivateClasses.annotations(
+                unit.findFirstToken(TokenTypes.PACKAGE_DEF)
+            );
+            if (annotations != null) {
+                mentions.mention(
+                    UnusedPackagePrivateClasses.pack(unit),
+                    UnusedPackagePrivateClasses.idents(annotations)
+                );
+            }
+        } catch (final IOException | CheckstyleException ex) {
+            Logger.debug(
+                UnusedPackagePrivateClasses.class,
+                "Failed to parse %s, its package annotations are left alone: %[exception]s",
+                file, ex
+            );
+        }
+    }
+
+    private static DetailAST annotations(final DetailAST pkg) {
+        final DetailAST found;
+        if (pkg == null) {
+            found = null;
+        } else {
+            found = pkg.findFirstToken(TokenTypes.ANNOTATIONS);
+        }
+        return found;
+    }
+
+    private static Collection<String> idents(final DetailAST node) {
+        final Collection<String> found = new ArrayList<>(0);
+        if (node.getType() == TokenTypes.IDENT) {
+            found.add(node.getText());
+        }
+        DetailAST child = node.getFirstChild();
+        while (child != null) {
+            found.addAll(UnusedPackagePrivateClasses.idents(child));
+            child = child.getNextSibling();
         }
         return found;
     }
