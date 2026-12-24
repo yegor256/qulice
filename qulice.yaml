@@ -2,12 +2,11 @@
 - added: 8
   cycles: 2
   deleted: 8
-  error: deadlock; recursive locking
   inserted: 8
-  seconds: 204.770857706
+  seconds: 238.602186045
   version: 0.61.1
   what: judges-summary
-  when: 2026-12-23 07:21:30.015096597 Z
+  when: 2026-12-24 07:21:00.637558945 Z
 - _id: 1
   _job: 17755375077
   _time: 2025-09-16 05:18:22.566594353 Z
@@ -63384,18 +63383,18 @@
   _job: 30193714385
   _time: 2026-07-26 07:58:33.865124678 Z
   _version: 0.19.9/0.60.2/0.17.17
-  assignees_were_scanned: 1560
-  closures_were_checked: 1395
+  assignees_were_scanned: 0
+  closures_were_checked: 0
   earliest_issue_was_found: 1
-  events_were_scanned: 24529566939
+  events_were_scanned: 24666168616
   issues_were_scanned: 0
-  labels_were_scanned: 1095
+  labels_were_scanned: 1732
   latest_issue_was_found: 1386
   merges_were_scanned: 0
-  min_issue_was_found: 1774
-  min_pull_was_found: 1755
+  min_issue_was_found: 1775
+  min_pull_was_found: 1757
   repository: 9580168
-  types_were_scanned: 1774
+  types_were_scanned: 0
   what: iterate
   where: github
 - _id: 11295
@@ -80608,7 +80607,7 @@
   total_releases_published: 0
   total_reviews_submitted: 7
   what: quantity-of-deliverables
-  when: 2026-12-17 07:17:29.790020402 Z
+  when: &178 2026-12-17 07:17:29.790020402 Z
 - _id: 12423
   _job: 49999155474
   _time: 2026-12-17 07:18:56.306218566 Z
@@ -80754,20 +80753,6 @@
   _version: 0.19.16/0.61.1/0.17.23
   what: dimensions-of-terrain
   when: 2026-12-20 07:19:49.165691362 Z
-- _id: 12434
-  _job: 119863
-  _time: 2026-12-20 07:20:18.048849573 Z
-  _version: 0.19.16/0.61.1/0.17.23
-  analyzers: 18
-  text: |-
-    The average number of builds per week (283.3) is staying still.
-    The average number of commits per week (13.8) is decreasing (R=-0.25).
-    The average issue cycle time (4d7h) is staying still.
-    The average pull cycle time (4d1h) is increasing (R=0.13).
-    The average number of releases per month (3.3) is decreasing (R=-0.13).
-    The average monthly turnover (29.0 developers) is decreasing (R=-0.85).
-  what: assessment
-  when: 2026-12-20 07:20:18.070966093 Z
 - _id: 12435
   _job: 50750081519
   _time: 2026-12-21 07:21:07.010881181 Z
@@ -80881,3 +80866,91 @@
   when: 2026-12-22 06:42:34.000000000 Z
   where: github
   who: 58995855
+- _id: 12443
+  _job: 120303
+  _time: 2026-12-23 07:21:56.773899629 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  analyzers: 18
+  text: |-
+    The average number of builds per week (290.4) is decreasing (R=-0.14).
+    The average number of commits per week (14.1) is decreasing (R=-0.29).
+    The average issue cycle time (4d7h) is staying still.
+    The average pull cycle time (4d1h) is increasing (R=0.13).
+    The average number of releases per month (3.4) is decreasing (R=-0.16).
+    The average monthly turnover (29.0 developers) is decreasing (R=-0.84).
+  what: assessment
+  when: 2026-12-23 07:21:56.791317309 Z
+- _id: 12444
+  _job: 51534180795
+  _time: 2026-12-24 07:17:30.795203701 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/reviewdog-action-actionlint-1.x
+  comments: 3
+  comments_appreciated: 1
+  comments_by_author: 0
+  comments_by_reviewers: 3
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1914 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1914
+  repository: 9580168
+  review: 2026-12-18 02:30:55.000000000 Z
+  succeeded_builds: 10
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-18 04:50:54.000000000 Z
+  where: github
+  who: 29139614
+- _id: 12445
+  _job: 51534180795
+  _time: 2026-12-24 07:17:44.858238707 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  branch: renovate/reviewdog-action-actionlint-1.x
+  comments: 3
+  comments_appreciated: 1
+  comments_by_author: 0
+  comments_by_reviewers: 3
+  comments_resolved: 0
+  comments_to_code: 0
+  details: Apparently, yegor256/qulice#1915 has been "pull-was-merged".
+  failed_builds: 0
+  files: 1
+  hoc: 2
+  is_human: 0
+  issue: 1915
+  repository: 9580168
+  review: 2026-12-19 16:20:27.000000000 Z
+  succeeded_builds: 10
+  suggestions: 0
+  what: pull-was-merged
+  when: 2026-12-19 16:39:51.000000000 Z
+  where: github
+  who: 8086956
+- _id: 12446
+  _job: 51534180795
+  _time: 2026-12-24 07:19:04.425993750 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  details: 'We found out that the user #58995855 is known in GitHub as @amalsaidov.'
+  is_human: 1
+  name: amalsaidov
+  what: who-has-name
+  when: 2026-12-24 07:19:04.428709067 Z
+  where: github
+  who: 58995855
+- _id: 12447
+  _job: 51534180795
+  _time: 2026-12-24 07:20:11.974091897 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  since: *178
+  what: quantity-of-deliverables
+  when: 2026-12-24 07:20:11.967151706 Z
+- _id: 12448
+  _job: 51534180795
+  _time: 2026-12-24 07:20:58.146096314 Z
+  _version: 0.19.16/0.61.1/0.17.23
+  what: dimensions-of-terrain
+  when: 2026-12-24 07:20:58.110493819 Z
