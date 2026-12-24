@@ -57,7 +57,7 @@ public final class UseCollectionsSingletonListRule
     /**
      * JDK operations that copy the elements or wrap the list for read-only use.
      */
-    private static final List<InvocationMatcher> COPIES_AND_WRAPPERS = List.of(
+    private static final List<InvocationMatcher> COPIERS = List.of(
         InvocationMatcher.parse("java.util.Collections#unmodifiableList(java.util.List)"),
         InvocationMatcher.parse(
             "java.util.Collections#unmodifiableCollection(java.util.Collection)"
@@ -103,7 +103,11 @@ public final class UseCollectionsSingletonListRule
 
     private static boolean isReadOnly(final ASTMethodCall call) {
         return UseCollectionsSingletonListRule.isReadOnlyUse(call)
-            || call.getParent() instanceof ASTVariableDeclarator decl
+            || UseCollectionsSingletonListRule.isLocalInitializer(call);
+    }
+
+    private static boolean isLocalInitializer(final ASTMethodCall call) {
+        return call.getParent() instanceof ASTVariableDeclarator decl
             && call.equals(decl.getInitializer())
             && decl.getParent() instanceof ASTLocalVariableDeclaration
             && UseCollectionsSingletonListRule.isReadOnlyLocal(decl);
@@ -137,7 +141,7 @@ public final class UseCollectionsSingletonListRule
     private static boolean isCopyOrWrapper(final InvocationNode call) {
         return (call instanceof ASTMethodCall
             || call instanceof ASTConstructorCall ctor && !ctor.isAnonymousClass())
-            && UseCollectionsSingletonListRule.COPIES_AND_WRAPPERS.stream()
+            && UseCollectionsSingletonListRule.COPIERS.stream()
                 .anyMatch(matcher -> matcher.matchesCall(call));
     }
 }
