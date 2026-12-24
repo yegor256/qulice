@@ -16,8 +16,10 @@ import net.sourceforge.pmd.lang.java.rule.AbstractJavaRulechainRule;
  * Rule to flag redundant {@code String.format(...)} calls passed as
  * arguments to {@code com.jcabi.log.Logger} methods. The Logger already
  * supports printf-style format strings as the message argument, so
- * pre-formatting with {@code String.format} is unnecessary and should be
- * inlined into the Logger call.
+ * pre-formatting the message with {@code String.format} is unnecessary and
+ * should be inlined into the Logger call. A {@code String.format} that
+ * prepares a value argument, for example with an explicit locale, is
+ * allowed.
  *
  * @since 0.26.0
  */
@@ -61,9 +63,8 @@ public final class ProhibitFormatInLoggerRule
 
     private static boolean hasFormatArgument(final ASTMethodCall call) {
         final ASTArgumentList args = call.getArguments();
-        return args != null
-            && args.toStream()
-                .any(ProhibitFormatInLoggerRule::isStringFormatCall);
+        return args != null && args.size() > 1
+            && ProhibitFormatInLoggerRule.isStringFormatCall(args.get(1));
     }
 
     private static boolean isStringFormatCall(final ASTExpression expr) {
