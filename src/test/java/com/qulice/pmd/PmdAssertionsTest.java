@@ -216,6 +216,23 @@ final class PmdAssertionsTest {
     }
 
     /**
+     * PmdValidator can allow an abstract base of JUnit tests, since such a
+     * class cannot be final.
+     *
+     * @throws Exception If something wrong happens inside.
+     */
+    @Test
+    void allowsAbstractBaseOfJunitTests() throws Exception {
+        new PmdAssert(
+            "AbstractJunitTestClass.java",
+            Matchers.is(true),
+            Matchers.not(
+                Matchers.containsString("JUnitTestClassShouldBeFinal")
+            )
+        ).assertOk();
+    }
+
+    /**
      * PmdValidator can find assert() calls placed inside a lambda
      * body and not report UnitTestShouldIncludeAssert violation.
      *

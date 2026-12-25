@@ -823,7 +823,8 @@
   </rule>
   <rule name="JUnitTestClassShouldBeFinal" language="java" class="net.sourceforge.pmd.lang.rule.xpath.XPathRule" message="JUnit test class should be final">
     <description><![CDATA[
-      Reports on JUnit test classes declared non-final.
+      Reports on JUnit test classes declared non-final. An abstract class
+      is left alone, since it cannot be final.
     ]]></description>
     <priority>3</priority>
     <properties>
@@ -832,6 +833,8 @@
         <value><![CDATA[
           //ClassDeclaration[
             @Interface = false()
+            and
+            @Abstract = false()
             and
             @Final = false()
             and
