@@ -8,7 +8,7 @@
   <parent>
     <groupId>com.jcabi</groupId>
     <artifactId>parent</artifactId>
-    <version>0.73.4</version>
+    <version>0.73.5</version>
   </parent>
   <groupId>com.qulice</groupId>
   <artifactId>qulice-maven-plugin</artifactId>
@@ -83,7 +83,7 @@
       <dependency>
         <groupId>com.jcabi</groupId>
         <artifactId>jcabi-xml</artifactId>
-        <version>0.37.1</version>
+        <version>0.37.3</version>
       </dependency>
       <dependency>
         <groupId>com.jcabi</groupId>
@@ -113,6 +113,11 @@
         <version>2.22.0</version>
       </dependency>
       <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>3.22.0</version>
+      </dependency>
+      <dependency>
         <groupId>org.cactoos</groupId>
         <artifactId>cactoos</artifactId>
         <version>0.63.0</version>
@@ -120,7 +125,7 @@
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
-        <version>33.7.2-jre</version>
+        <version>33.8.0-jre</version>
       </dependency>
       <dependency>
         <groupId>com.google.code.gson</groupId>
@@ -141,7 +146,12 @@
       <dependency>
         <groupId>com.google.errorprone</groupId>
         <artifactId>error_prone_annotations</artifactId>
-        <version>2.50.0</version>
+        <version>2.53.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.pcollections</groupId>
+        <artifactId>pcollections</artifactId>
+        <version>5.0.0</version>
       </dependency>
       <dependency>
         <groupId>org.apiguardian</groupId>
@@ -217,12 +227,12 @@
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-classworlds</artifactId>
-        <version>2.12.1</version>
+        <version>2.12.3</version>
       </dependency>
       <dependency>
         <groupId>org.checkerframework</groupId>
         <artifactId>checker-qual</artifactId>
-        <version>4.4.0</version>
+        <version>4.5.0</version>
       </dependency>
       <dependency>
         <groupId>log4j</groupId>
@@ -233,7 +243,7 @@
       <dependency>
         <groupId>org.hibernate.validator</groupId>
         <artifactId>hibernate-validator</artifactId>
-        <version>9.1.6.Final</version>
+        <version>9.2.0.Final</version>
         <scope>test</scope>
       </dependency>
     </dependencies>
@@ -278,12 +288,12 @@
     <dependency>
       <groupId>com.puppycrawl.tools</groupId>
       <artifactId>checkstyle</artifactId>
-      <version>14.1.0</version>
+      <version>14.3.0</version>
     </dependency>
     <dependency>
       <groupId>net.sourceforge.pmd</groupId>
       <artifactId>pmd-core</artifactId>
-      <version>7.28.0</version>
+      <version>7.31.0</version>
       <exclusions>
         <exclusion>
           <groupId>org.ow2.asm</groupId>
@@ -313,7 +323,7 @@
     <dependency>
       <groupId>com.google.errorprone</groupId>
       <artifactId>error_prone_check_api</artifactId>
-      <version>2.50.0</version>
+      <version>2.53.0</version>
       <exclusions>
         <exclusion>
           <groupId>org.checkerframework</groupId>
@@ -324,7 +334,7 @@
     <dependency>
       <groupId>com.google.errorprone</groupId>
       <artifactId>error_prone_core</artifactId>
-      <version>2.50.0</version>
+      <version>2.53.0</version>
       <exclusions>
         <exclusion>
           <groupId>com.google.code.gson</groupId>
@@ -372,7 +382,7 @@
     <dependency>
       <groupId>org.eclipse.sisu</groupId>
       <artifactId>org.eclipse.sisu.plexus</artifactId>
-      <version>1.1.1</version>
+      <version>1.1.2</version>
       <scope>runtime</scope>
       <exclusions>
         <exclusion>
@@ -406,19 +416,19 @@
     <dependency>
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-plugin-api</artifactId>
-      <version>3.10.0</version>
+      <version>3.10.3</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-model</artifactId>
-      <version>3.10.0</version>
+      <version>3.10.3</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-artifact</artifactId>
-      <version>3.10.0</version>
+      <version>3.10.3</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -443,7 +453,7 @@
     <dependency>
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-xml</artifactId>
-      <version>4.2.0</version>
+      <version>4.2.2</version>
     </dependency>
     <dependency>
       <groupId>org.codehaus.plexus</groupId>
@@ -472,7 +482,7 @@
     <dependency>
       <groupId>org.hibernate.validator</groupId>
       <artifactId>hibernate-validator</artifactId>
-      <version>9.1.6.Final</version>
+      <version>9.2.0.Final</version>
       <scope>runtime</scope>
     </dependency>
     <dependency>
@@ -498,7 +508,6 @@
     <dependency>
       <groupId>org.apache.commons</groupId>
       <artifactId>commons-lang3</artifactId>
-      <version>3.21.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -564,7 +573,7 @@
       <plugin>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-          <argLine>@{argLine} -Duser.language=en -Duser.country=US</argLine>
+          <argLine>@{argLine} -Xmx1g -XX:MaxMetaspaceSize=512m -Duser.language=en -Duser.country=US</argLine>
         </configuration>
       </plugin>
       <plugin>
