@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+* SPDX-FileCopyrightText: Copyright (c) 2011-2026 Yegor Bugayenko
+* SPDX-License-Identifier: MIT
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.jcabi</groupId>
+    <artifactId>parent</artifactId>
+    <version>0.73.4</version>
+  </parent>
+  <groupId>com.qulice.plugin</groupId>
+  <artifactId>dependency-imported-in-comment</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  <name>dependency-imported-in-comment</name>
+  <dependencies>
+    <dependency>
+      <!--
+      This dependency is not used at all: the only mention of its
+      class in the project is an import statement hidden inside a
+      block comment, which is not a real import. Qulice must report
+      it as an unused declared dependency (see issue #1922).
+      -->
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>3.21.0</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <failIfNoTests>false</failIfNoTests>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>com.qulice</groupId>
+        <artifactId>qulice-maven-plugin</artifactId>
+        <version>@project.version@</version>
+        <configuration>
+          <license>file:${basedir}/LICENSE.txt</license>
+          <excludes>
+            <exclude>errorprone:.*</exclude>
+            <!--
+            The file below is excluded from Checkstyle on purpose:
+            qulice's own ImportCohesionCheck scans source lines
+            textually and reacts to the import hidden inside the
+            block comment, which is exactly the flawed pattern that
+            issue #1922 is about. The dependency validator must be
+            tested in isolation here.
+            -->
+            <exclude>checkstyle:/src/main/java/com/qulice/foo/Sample.java</exclude>
+          </excludes>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

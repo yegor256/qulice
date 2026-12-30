@@ -320,6 +320,45 @@ final class DependenciesValidatorTest {
         );
     }
 
+    /**
+     * An {@code import} statement hidden inside a block comment is not a
+     * real import, so the dependency whose classes are mentioned only there
+     * must still be reported as unused declared.
+     *
+     * @param dir Temporary directory
+     * @throws Exception If something wrong happens inside
+     */
+    @Test
+    void treatsCommentedOutImportAsUnused(@TempDir final Path dir)
+        throws Exception {
+        final Path src = DependenciesValidatorTest.sourceRoot(dir);
+        DependenciesValidatorTest.writeJava(
+            src, "com/example/Commented.java",
+            String.join(
+                String.valueOf('\n'),
+                "package com.example;",
+                "/*",
+                "import com.commented.Marker;",
+                "*/",
+                "public class Commented {}",
+                ""
+            )
+        );
+        Assertions.assertThrows(
+            ValidationException.class,
+            () -> new DependenciesValidator().validate(
+                DependenciesValidatorTest.envWithUnused(
+                    src,
+                    DependenciesValidatorTest.jar(
+                        dir, "commented.jar", "com/commented/Marker.class"
+                    ),
+                    "com.commented:commented"
+                )
+            ),
+            "an import hidden inside a block comment must not rescue an unused dependency"
+        );
+    }
+
     private static MavenEnvironment envWith(
         final ProjectDependencyAnalysis analysis
     ) throws Exception {

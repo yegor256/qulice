@@ -10,18 +10,12 @@ import com.jcabi.log.Logger;
 import com.qulice.spi.ValidationException;
 import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Enumeration;
-import java.util.HashSet;
 import java.util.Set;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
-import java.util.stream.Stream;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.shared.dependency.analyzer.ProjectDependencyAnalysis;
 import org.apache.maven.shared.dependency.analyzer.ProjectDependencyAnalyzer;
@@ -124,7 +118,7 @@ final class DependenciesValidator implements MavenValidator {
     private static Collection<String> unused(final MavenEnvironment env) {
         final ProjectDependencyAnalysis analysis =
             DependenciesValidator.analyze(env);
-        final Set<String> imports = DependenciesValidator.imports(env);
+        final Set<String> imports = new SourceImports(env).statements();
         final Collection<String> unused = new ArrayList<>(0);
         for (final Object obj : analysis.getUnusedDeclaredArtifacts()) {
             final Artifact artifact = (Artifact) obj;
@@ -142,64 +136,6 @@ final class DependenciesValidator implements MavenValidator {
             unused.add(artifact.toString());
         }
         return unused;
-    }
-
-    private static Set<String> imports(final MavenEnvironment env) {
-        final Set<String> imports = new HashSet<>();
-        final Collection<String> roots =
-            env.project().getCompileSourceRoots();
-        if (roots != null) {
-            for (final String root : roots) {
-                final Path dir = Paths.get(root);
-                if (Files.isDirectory(dir)) {
-                    DependenciesValidator.scanJavaFiles(dir, imports);
-                }
-            }
-        }
-        return imports;
-    }
-
-    private static void scanJavaFiles(final Path dir, final Set<String> acc) {
-        try (Stream<Path> walk = Files.walk(dir)) {
-            walk
-                .filter(path -> path.toString().endsWith(".java"))
-                .forEach(path -> DependenciesValidator.readImports(path, acc));
-        } catch (final IOException ex) {
-            throw new IllegalStateException(
-                String.format("Cannot scan source root %s", dir), ex
-            );
-        }
-    }
-
-    private static void readImports(final Path file, final Set<String> acc) {
-        try {
-            for (final String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
-                final String trimmed = line.trim();
-                if (!trimmed.startsWith("import ")) {
-                    continue;
-                }
-                final int semi = trimmed.indexOf(';');
-                if (semi < 0) {
-                    continue;
-                }
-                String spec =
-                    trimmed.substring("import ".length(), semi).trim();
-                if (spec.startsWith("static ")) {
-                    spec = spec.substring("static ".length()).trim();
-                    final int dot = spec.lastIndexOf('.');
-                    if (dot > 0) {
-                        spec = spec.substring(0, dot);
-                    }
-                }
-                if (!spec.isEmpty()) {
-                    acc.add(spec);
-                }
-            }
-        } catch (final IOException ex) {
-            throw new IllegalStateException(
-                String.format("Cannot read source file %s", file), ex
-            );
-        }
     }
 
     private static boolean imported(final Set<String> imports,
