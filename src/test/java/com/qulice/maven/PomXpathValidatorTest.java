@@ -47,4 +47,30 @@ final class PomXpathValidatorTest {
             () -> new PomXpathValidator().validate(env)
         );
     }
+
+    /**
+     * PomXpathValidator can validate the project file Maven selected with -f.
+     *
+     * @throws Exception If something wrong happens inside
+     */
+    @Test
+    void validatesAlternateProjectFile() throws Exception {
+        final MavenEnvironment env = new MavenEnvironmentMocker().withAsserts(
+            Collections.singletonList(
+                "/pom:project/pom:dependencies/pom:dependency[pom:artifactId='commons-io']/pom:version[.='1.2.5']/text()"
+            )
+        ).mock();
+        final File file = new File(env.basedir(), "build.xml");
+        FileUtils.write(
+            file,
+            new TextOf(
+                new ResourceOf("com/qulice/maven/PomXpathValidator/pom.xml")
+            ).asString(),
+            StandardCharsets.UTF_8
+        );
+        env.project().setFile(file);
+        Assertions.assertDoesNotThrow(
+            () -> new PomXpathValidator().validate(env)
+        );
+    }
 }
