@@ -60,4 +60,24 @@ final class ProhibitFormatInLoggerRuleTest {
             Matchers.not(Matchers.hasItem("ProhibitFormatInLoggerRule"))
         );
     }
+
+    @Test
+    void doesNotFireOnStringFormatOfValueArgument() throws Exception {
+        final String file = "StringFormatAsLoggerValue.java";
+        final Environment.Mock mock = new Environment.Mock();
+        final String name = String.format("src/main/java/foo/%s", file);
+        final Environment env = mock.withFile(
+            name,
+            new TextOf(
+                this.getClass().getResourceAsStream(file)
+            ).asString()
+        );
+        MatcherAssert.assertThat(
+            "ProhibitFormatInLogger should not fire when String.format prepares a value argument, not the message",
+            new PmdValidator(env).validate(
+                Collections.singletonList(new File(env.basedir(), name))
+            ).stream().map(Violation::name).collect(Collectors.toList()),
+            Matchers.not(Matchers.hasItem("ProhibitFormatInLoggerRule"))
+        );
+    }
 }
