@@ -65,17 +65,15 @@ public final class BracketsStructureCheck extends AbstractCheck {
 
     @Override
     public void visitToken(final DetailAST ast) {
-        if (ast.getType() == TokenTypes.RESOURCE_SPECIFICATION) {
-            this.checkResources(ast);
-        } else if (ast.getType() == TokenTypes.ANNOTATION) {
-            this.checkAnnotation(ast);
-        } else if (ast.getType() == TokenTypes.METHOD_CALL
-            || ast.getType() == TokenTypes.LITERAL_NEW) {
-            this.checkParams(ast);
-        } else {
-            final DetailAST brackets = ast.findFirstToken(TokenTypes.LPAREN);
-            if (brackets != null) {
-                this.checkParams(brackets);
+        switch (ast.getType()) {
+            case TokenTypes.RESOURCE_SPECIFICATION -> this.checkResources(ast);
+            case TokenTypes.ANNOTATION -> this.checkAnnotation(ast);
+            case TokenTypes.METHOD_CALL, TokenTypes.LITERAL_NEW -> this.checkParams(ast);
+            default -> {
+                final DetailAST brackets = ast.findFirstToken(TokenTypes.LPAREN);
+                if (brackets != null) {
+                    this.checkParams(brackets);
+                }
             }
         }
     }
