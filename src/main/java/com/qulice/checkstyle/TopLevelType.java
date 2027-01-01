@@ -149,15 +149,23 @@ final class TopLevelType {
         return this.names.value();
     }
 
-    private static Collection<String> mentions(final DetailAST node) {
+    /**
+     * The identifiers a subtree mentions, without duplicates.
+     *
+     * @param node The root of the subtree, NULL for nothing
+     * @return The identifiers, or an empty collection
+     */
+    static Collection<String> mentions(final DetailAST node) {
         final Collection<String> found = new HashSet<>(0);
-        if (node.getType() == TokenTypes.IDENT) {
-            found.add(node.getText());
-        }
-        DetailAST child = node.getFirstChild();
-        while (child != null) {
-            found.addAll(TopLevelType.mentions(child));
-            child = child.getNextSibling();
+        if (node != null) {
+            if (node.getType() == TokenTypes.IDENT) {
+                found.add(node.getText());
+            }
+            DetailAST child = node.getFirstChild();
+            while (child != null) {
+                found.addAll(TopLevelType.mentions(child));
+                child = child.getNextSibling();
+            }
         }
         return found;
     }
