@@ -65,6 +65,19 @@ final class Mentions {
     }
 
     /**
+     * Remember names mentioned in a package by something that is not a
+     * type, such as the annotations of a package declaration.
+     *
+     * @param pack The package where the names are mentioned
+     * @param idents The identifiers mentioned there
+     */
+    void mention(final String pack, final Collection<String> idents) {
+        for (final String ident : idents) {
+            this.named.add(Mentions.key(pack, ident));
+        }
+    }
+
+    /**
      * Remember that this type will be unused, unless somebody mentions it.
      *
      * @param type The type, package-private and not a test
