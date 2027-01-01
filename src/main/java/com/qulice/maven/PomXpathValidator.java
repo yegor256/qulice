@@ -6,7 +6,6 @@ package com.qulice.maven;
 
 import com.jcabi.xml.XML;
 import com.jcabi.xml.XMLDocument;
-import com.qulice.spi.Environment;
 import com.qulice.spi.ValidationException;
 import java.io.File;
 import java.io.IOException;
@@ -37,7 +36,9 @@ public final class PomXpathValidator implements MavenValidator {
     @Override
     public void validate(final MavenEnvironment env)
         throws ValidationException {
-        PomXpathValidator.validate(PomXpathValidator.pom(env), env.asserts());
+        PomXpathValidator.validate(
+            PomXpathValidator.pom(env.project().getFile()), env.asserts()
+        );
     }
 
     private static void validate(final XML pom, final Iterable<String> xpaths)
@@ -53,20 +54,10 @@ public final class PomXpathValidator implements MavenValidator {
         }
     }
 
-    private static XML pom(final Environment env) {
+    private static XML pom(final File file) {
         try {
             return new XMLDocument(
-                FileUtils.readFileToString(
-                    new File(
-                        String.format(
-                            "%s%s%s",
-                            env.basedir(),
-                            File.separator,
-                            "pom.xml"
-                        )
-                    ),
-                    StandardCharsets.UTF_8
-                )
+                FileUtils.readFileToString(file, StandardCharsets.UTF_8)
             ).registerNs("pom", "http://maven.apache.org/POM/4.0.0");
         } catch (final IOException exc) {
             throw new IllegalArgumentException(exc);

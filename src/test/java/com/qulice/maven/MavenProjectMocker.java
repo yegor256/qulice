@@ -37,7 +37,7 @@ public final class MavenProjectMocker {
         final File parent = new File(dir, "target");
         final Build build = new Build();
         build.setOutputDirectory(parent.getPath());
-        this.project.setFile(parent);
+        this.project.setFile(new File(dir, "pom.xml"));
         this.project.setBuild(build);
         return this;
     }
