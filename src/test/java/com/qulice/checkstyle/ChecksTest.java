@@ -196,6 +196,7 @@ final class ChecksTest {
             "NonStaticMethodCheck",
             "ConstantUsageCheck",
             "SingleUseConstantCheck",
+            "LiteralOnRightCheck",
             "FullyQualifiedTypeCheck",
             "ImplicitConstructorCheck",
             "JavadocEmptyLineCheck",
