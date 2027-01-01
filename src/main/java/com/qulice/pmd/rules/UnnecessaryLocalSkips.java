@@ -199,17 +199,12 @@ final class UnnecessaryLocalSkips {
     }
 
     private static String qualifierImage(final ASTExpression expr) {
-        final String result;
-        if (expr instanceof ASTAmbiguousName name) {
-            result = name.getName();
-        } else if (expr instanceof ASTVariableAccess access) {
-            result = access.getName();
-        } else if (expr instanceof ASTTypeExpression type
-            && type.getTypeNode() instanceof ASTClassType klass) {
-            result = klass.getSimpleName();
-        } else {
-            result = null;
-        }
-        return result;
+        return switch (expr) {
+            case ASTAmbiguousName name -> name.getName();
+            case ASTVariableAccess access -> access.getName();
+            case ASTTypeExpression type when type.getTypeNode() instanceof ASTClassType klass ->
+                klass.getSimpleName();
+            case null, default -> null;
+        };
     }
 }
