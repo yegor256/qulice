@@ -261,6 +261,83 @@ final class DefaultMavenEnvironmentTest {
     }
 
     /**
+     * DefaultMavenEnvironment.files() should keep UTF-16 Java sources with
+     * a byte-order mark when the source encoding is UTF-16, although their
+     * bytes contain zeros
+     * (see <a href="https://github.com/yegor256/qulice/issues/1928">
+     * issue #1928</a>).
+     *
+     * @param basedir Temporary base directory
+     * @throws Exception If something wrong happens inside
+     */
+    @Test
+    void listsUtfSixteenJavaSources(@TempDir final Path basedir)
+        throws Exception {
+        final Path src = basedir.resolve("src/main/java/example");
+        Files.createDirectories(src);
+        final String code = String.format(
+            "package example;%npublic final class Sample {}%n"
+        );
+        final Path big = src.resolve("Sample.java");
+        Files.write(big, code.getBytes(StandardCharsets.UTF_16));
+        final Path little = src.resolve("Little.java");
+        final byte[] bytes = code.getBytes(StandardCharsets.UTF_16LE);
+        final byte[] content = new byte[bytes.length + 2];
+        content[0] = (byte) 0xFF;
+        content[1] = (byte) 0xFE;
+        System.arraycopy(bytes, 0, content, 2, bytes.length);
+        Files.write(little, content);
+        final DefaultMavenEnvironment env = new DefaultMavenEnvironment();
+        env.setProject(
+            new MavenProjectStub() {
+                @Override
+                public File getBasedir() {
+                    return basedir.toFile();
+                }
+            }
+        );
+        env.setEncoding("UTF-16");
+        MatcherAssert.assertThat(
+            "UTF-16 Java sources must be listed when the encoding is UTF-16",
+            env.files("*.java"),
+            Matchers.containsInAnyOrder(big.toFile(), little.toFile())
+        );
+    }
+
+    /**
+     * DefaultMavenEnvironment.files() should still skip a Java file with
+     * a UTF-16 byte-order mark when the source encoding is not UTF-16.
+     *
+     * @param basedir Temporary base directory
+     * @throws Exception If something wrong happens inside
+     */
+    @Test
+    void skipsUtfSixteenJavaSourcesWithOtherEncoding(
+        @TempDir final Path basedir) throws Exception {
+        final Path src = basedir.resolve("src/main/java/example");
+        Files.createDirectories(src);
+        Files.write(
+            src.resolve("Sample.java"),
+            String.format("package example;%npublic final class Sample {}%n")
+                .getBytes(StandardCharsets.UTF_16)
+        );
+        final DefaultMavenEnvironment env = new DefaultMavenEnvironment();
+        env.setProject(
+            new MavenProjectStub() {
+                @Override
+                public File getBasedir() {
+                    return basedir.toFile();
+                }
+            }
+        );
+        MatcherAssert.assertThat(
+            "UTF-16 Java sources must be skipped when the encoding is UTF-8",
+            env.files("*.java"),
+            Matchers.empty()
+        );
+    }
+
+    /**
      * DefaultMavenEnvironment.files() should honor a non-default
      * {@code <sourceDirectory>} declared in the POM
      * (see <a href="https://github.com/yegor256/qulice/issues/382">

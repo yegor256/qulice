@@ -11,10 +11,14 @@ import com.google.common.collect.Iterables;
 import com.jcabi.log.Logger;
 import com.qulice.spi.Binary;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -423,8 +427,7 @@ public final class DefaultMavenEnvironment implements MavenEnvironment {
             filter,
             DirectoryFileFilter.INSTANCE
         )) {
-            final Binary binary = new Binary(found);
-            if (binary.yes()) {
+            if (!this.withUtfSixteenMark(found) && new Binary(found).yes()) {
                 Logger.debug(
                     this,
                     "Skipping binary file %s",
@@ -435,6 +438,27 @@ public final class DefaultMavenEnvironment implements MavenEnvironment {
             }
         }
         return collected;
+    }
+
+    private boolean withUtfSixteenMark(final File file) {
+        boolean utf = false;
+        if ("java".equals(FilenameUtils.getExtension(file.getName()))
+            && StandardCharsets.UTF_16.equals(this.encoding())) {
+            try (InputStream stream = Files.newInputStream(file.toPath())) {
+                final byte[] bom = new byte[2];
+                final int read = stream.readNBytes(bom, 0, bom.length);
+                final int mark = (bom[0] & 0xFF) << 8 | bom[1] & 0xFF;
+                utf = read == bom.length && (mark == 0xFEFF || mark == 0xFFFE);
+            } catch (final IOException ex) {
+                throw new IllegalStateException(
+                    String.format(
+                        "Failed to read the byte-order mark of '%s'", file
+                    ),
+                    ex
+                );
+            }
+        }
+        return utf;
     }
 
     private boolean included(final File file) {
