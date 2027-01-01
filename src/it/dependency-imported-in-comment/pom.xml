@@ -44,15 +44,6 @@
           <license>file:${basedir}/LICENSE.txt</license>
           <excludes>
             <exclude>errorprone:.*</exclude>
-            <!--
-            The file below is excluded from Checkstyle on purpose:
-            qulice's own ImportCohesionCheck scans source lines
-            textually and reacts to the import hidden inside the
-            block comment, which is exactly the flawed pattern that
-            issue #1922 is about. The dependency validator must be
-            tested in isolation here.
-            -->
-            <exclude>checkstyle:/src/main/java/com/qulice/foo/Sample.java</exclude>
           </excludes>
         </configuration>
         <executions>

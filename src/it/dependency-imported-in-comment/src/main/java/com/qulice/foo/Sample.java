@@ -4,8 +4,9 @@
  */
 package com.qulice.foo;
 
+// @checkstyle MultilineCommentLeadingAsteriskPresenceCheck (3 lines)
 /*
-import org.apache.commons.lang3.StringUtils;
+    import org.apache.commons.lang3.StringUtils;
 */
 
 /**

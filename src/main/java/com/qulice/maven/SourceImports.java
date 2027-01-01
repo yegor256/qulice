@@ -15,6 +15,7 @@ import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
@@ -27,6 +28,10 @@ import java.util.stream.Stream;
  * nodes omitted, so only genuine import declarations reach the set: an
  * {@code import} statement hidden inside a block comment is not one.</p>
  *
+ * <p>A source file that cannot be read fails the scan immediately, while
+ * a file that cannot be parsed is remembered and reported, since its
+ * imports are missing from the resulting set.</p>
+ *
  * @since 1.0
  */
 final class SourceImports {
@@ -37,12 +42,18 @@ final class SourceImports {
     private final MavenEnvironment env;
 
     /**
+     * Source files found unparsable during the last scan.
+     */
+    private final Collection<String> unparsed;
+
+    /**
      * Ctor.
      *
      * @param env Maven environment with the project to scan
      */
     SourceImports(final MavenEnvironment env) {
         this.env = env;
+        this.unparsed = new ArrayList<>(0);
     }
 
     /**
@@ -53,30 +64,43 @@ final class SourceImports {
      * @return Qualified names of imports
      */
     Set<String> statements() {
-        return SourceImports.collect(this.env);
-    }
-
-    private static Set<String> collect(final MavenEnvironment env) {
         final Set<String> imports = new HashSet<>(0);
         final Collection<String> roots =
-            env.project().getCompileSourceRoots();
+            this.env.project().getCompileSourceRoots();
         if (roots != null) {
             for (final String root : roots) {
                 final Path dir = Paths.get(root);
                 if (Files.isDirectory(dir)) {
-                    SourceImports.scanJavaFiles(dir, env.encoding(), imports);
+                    this.scanJavaFiles(dir, this.env.encoding(), imports);
                 }
             }
+        }
+        if (!this.unparsed.isEmpty()) {
+            Logger.warn(
+                SourceImports.class,
+                "%d source file(s) failed to parse and are skipped: %s",
+                this.unparsed.size(),
+                String.join(", ", this.unparsed)
+            );
         }
         return imports;
     }
 
-    private static void scanJavaFiles(final Path dir, final Charset encoding,
+    /**
+     * Source files that could not be parsed during the last scan.
+     *
+     * @return Paths of the unparsable files
+     */
+    Collection<String> unparsed() {
+        return this.unparsed;
+    }
+
+    private void scanJavaFiles(final Path dir, final Charset encoding,
         final Set<String> acc) {
         try (Stream<Path> walk = Files.walk(dir)) {
             walk
                 .filter(path -> path.toString().endsWith(".java"))
-                .forEach(path -> SourceImports.readImports(path, encoding, acc));
+                .forEach(path -> this.readImports(path, encoding, acc));
         } catch (final IOException ex) {
             throw new IllegalStateException(
                 String.format("Cannot scan source root %s", dir), ex
@@ -84,7 +108,7 @@ final class SourceImports {
         }
     }
 
-    private static void readImports(final Path file, final Charset encoding,
+    private void readImports(final Path file, final Charset encoding,
         final Set<String> acc) {
         try {
             final DetailAST unit = JavaParser.parseFileText(
@@ -99,12 +123,12 @@ final class SourceImports {
                 }
                 node = node.getNextSibling();
             }
-        } catch (final IOException | CheckstyleException ex) {
-            Logger.debug(
-                SourceImports.class,
-                "Failed to parse %s, its imports are ignored: %[exception]s",
-                file, ex
+        } catch (final IOException ex) {
+            throw new IllegalStateException(
+                String.format("Cannot read source file %s", file), ex
             );
+        } catch (final CheckstyleException ex) {
+            this.unparsed.add(file.toString());
         }
     }
 
