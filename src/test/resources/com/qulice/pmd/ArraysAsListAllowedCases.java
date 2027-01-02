@@ -5,14 +5,13 @@
 package foo;
 
 import java.util.Arrays;
-import java.util.List;
 
 public final class ArraysAsListAllowedCases {
-    public List<String> several() {
-        return Arrays.asList("alpha", "beta", "gamma");
+    public String several() {
+        return Arrays.asList("alpha", "beta", "gamma").get(0);
     }
 
-    public List<byte[]> primitiveArray(final byte[] array) {
-        return Arrays.asList(array);
+    public byte[] primitiveArray(final byte[] array) {
+        return Arrays.asList(array).get(0);
     }
 }

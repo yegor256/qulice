@@ -649,7 +649,9 @@
       Arrays.asList with a single non-array argument allocates a one-element
       backing array via varargs and wraps it in a list. Collections.singletonList
       expresses the same intent with a single, immutable, fixed-size list and
-      avoids the implicit array allocation.
+      avoids the implicit array allocation. The rule reports only read-only uses
+      where the list does not escape. Other code may rely on Arrays.asList
+      supporting element replacement via List.set.
     </description>
     <priority>3</priority>
   </rule>

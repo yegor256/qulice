@@ -21,8 +21,8 @@ final class UseCollectionsSingletonListRuleTest {
         new PmdAssert(
             "ArraysAsListSingleScalar.java",
             new IsEqual<>(false),
-            Matchers.containsString(
-                "Use Collections.singletonList instead of Arrays.asList with a single non-array argument"
+            Matchers.matchesPattern(
+                "(?:.*\\(UseCollectionsSingletonList\\)\\R){5}"
             )
         ).assertOk();
     }
@@ -31,6 +31,15 @@ final class UseCollectionsSingletonListRuleTest {
     void allowsMultipleArgumentsAndArrayArgument() throws Exception {
         new PmdAssert(
             "ArraysAsListAllowedCases.java",
+            new IsEqual<>(true),
+            IsEmptyString.emptyString()
+        ).assertOk();
+    }
+
+    @Test
+    void allowsMutableAndEscapingLists() throws Exception {
+        new PmdAssert(
+            "ArraysAsListMutableAndEscaping.java",
             new IsEqual<>(true),
             IsEmptyString.emptyString()
         ).assertOk();
