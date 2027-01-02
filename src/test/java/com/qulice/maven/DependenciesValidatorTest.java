@@ -372,6 +372,105 @@ final class DependenciesValidatorTest {
         );
     }
 
+    /**
+     * An {@code import} statement hidden inside a block comment is not a
+     * real import, so the dependency whose classes are mentioned only there
+     * must still be reported as unused declared.
+     *
+     * @param dir Temporary directory
+     * @throws Exception If something wrong happens inside
+     */
+    @Test
+    void treatsCommentedOutImportAsUnused(@TempDir final Path dir)
+        throws Exception {
+        final Path src = DependenciesValidatorTest.sourceRoot(dir);
+        DependenciesValidatorTest.writeJava(
+            src, "com/example/Commented.java",
+            String.join(
+                String.valueOf('\n'),
+                "package com.example;",
+                "/*",
+                "import com.commented.Marker;",
+                "*/",
+                "public class Commented {}",
+                ""
+            )
+        );
+        Assertions.assertThrows(
+            ValidationException.class,
+            () -> new DependenciesValidator().validate(
+                DependenciesValidatorTest.envWithUnused(
+                    src,
+                    DependenciesValidatorTest.jar(
+                        dir, "commented.jar", "com/commented/Marker.class"
+                    ),
+                    "com.commented:commented"
+                )
+            ),
+            "an import hidden inside a block comment must not rescue an unused dependency"
+        );
+    }
+
+    /**
+     * A source file that fails to parse is reported, because its imports
+     * are missing from the collected set and may leave a dependency
+     * falsely unused.
+     *
+     * @param dir Temporary directory
+     * @throws Exception If something wrong happens inside
+     */
+    @Test
+    void reportsSourceFilesThatFailToParse(@TempDir final Path dir)
+        throws Exception {
+        final Path src = DependenciesValidatorTest.sourceRoot(dir);
+        DependenciesValidatorTest.writeJava(
+            src, "com/example/Broken.java", "this is not Java at all"
+        );
+        final SourceImports imports = new SourceImports(
+            DependenciesValidatorTest.envWithUnused(
+                src,
+                DependenciesValidatorTest.jar(
+                    dir, "fake.jar", "com/fake/Marker.class"
+                ),
+                "com.fake:fake"
+            )
+        );
+        imports.statements();
+        Assertions.assertEquals(
+            List.of(src.resolve("com/example/Broken.java").toString()),
+            imports.unparsed(),
+            "the unparsable source file must be reported"
+        );
+    }
+
+    /**
+     * A source file that cannot be read must abort the scan with the read
+     * error, not silently leave its imports out and let dependencies be
+     * reported as unused.
+     *
+     * @param dir Temporary directory
+     * @throws Exception If something wrong happens inside
+     */
+    @Test
+    void failsWhenSourceFileCannotBeRead(@TempDir final Path dir)
+        throws Exception {
+        final Path src = DependenciesValidatorTest.sourceRoot(dir);
+        Files.createDirectories(src.resolve("com/example/Broken.java"));
+        Assertions.assertThrows(
+            IllegalStateException.class,
+            () -> new DependenciesValidator().validate(
+                DependenciesValidatorTest.envWithUnused(
+                    src,
+                    DependenciesValidatorTest.jar(
+                        dir, "alone.jar", "com/alone/Class.class"
+                    ),
+                    "com.alone:alone"
+                )
+            ),
+            "an unreadable source file must abort dependency validation"
+        );
+    }
+
     private static MavenEnvironment envWith(
         final ProjectDependencyAnalysis analysis
     ) throws Exception {
